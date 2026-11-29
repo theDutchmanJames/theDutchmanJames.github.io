@@ -1,5 +1,7 @@
 # Builds the site with Node and publishes dist/ to GitHub Pages.
-# Runs on every push to main, by hand from the Actions tab, and every 30 minutes.
+# Runs on every push to main, by hand from the Actions tab, and every 30 minutes (GitHub often
+# delays scheduled runs by hours; src/releases-live.js updates versions and downloads in the
+# visitor's browser in the meantime).
 # Each run first fetches the newest release of every app, so Latest releases and the
 # download buttons follow GitHub without a commit. A scheduled run only publishes when
 # a release or its files changed since the live site was built.
@@ -11,7 +13,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '11,41 * * * *'
 
 permissions:
   contents: read
