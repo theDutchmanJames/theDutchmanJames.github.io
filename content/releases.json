@@ -1,827 +1,772 @@
 {
-  "checkedAt": "2026-11-29",
+  "checkedAt": "2026-12-07",
   "apps": {
     "Paddock": {
-      "tag": "v1.9.0",
-      "publishedAt": "2026-11-29T19:03:27Z",
-      "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/tag/v1.9.0",
-      "body": "## New in 1.9\n\nThe Showroom now looks like a TV race broadcast.\n\n- **Presentation mode**\n  - The photo fills the whole screen and zooms in slowly.\n  - Bottom left is a race caption: a slanted race-number plate, the year and event, the drivers and team, the car name in large italic capitals, maker, scale and result, and the opening lines of its real racing history.\n  - Top right, a box shows the car's figures from SlotForge Timing: races, best lap, average, valid laps and distance. A car that has not raced yet shows its spec sheet there instead.\n  - A small \"SHOWROOM\" label shows the car count, and reads \"Paused\" while the presentation is paused.\n  - The buttons appear only while you move the mouse.\n  - A thin line at the bottom counts down to the next car.\n  - Moving to another car runs a short red wipe that names the next car.\n  - If your computer is set to reduce motion, the movement is turned off.\n- **Showroom cover:** the photo now fills the whole banner, with the same caption, an \"In the spotlight\" label and the View photos and View car buttons.\n- **Overview:** the \"Latest in the garage\" card uses the same look when the car has a photo.\n- **Readable on any photo:** both themes use the same light dark shade over the photo, so the white caption stays readable.\n\n## Fixed\n\n- The presentation hint showed code (\"${state.seconds…}\") instead of the number of seconds.\n- **Paddock Portal:** when an upload was refused before it was read, for example because the collection had changed, the phone sometimes saw a broken connection instead of the reason. This happened mainly on macOS.\n\n## Downloads\n\n- **Windows installer:** `SlotForgePaddock-1.9.0-Setup.exe` updates the installed app and keeps your collection and settings.\n- **Windows portable:** `SlotForgePaddock-1.9.0-Portable.exe` runs without installation.\n- **Source:** `SlotForgePaddock-1.9.0-source.zip` is the tagged source, with the app, build files and tests.\n- **Linux:** native x64 and ARM64 packages, each as AppImage and .deb.\n- **macOS:** `SlotForgePaddock-1.9.0-mac-universal.dmg` (or the .zip), for Intel and Apple Silicon. The app is not signed with an Apple developer certificate, so macOS asks for approval the first time you open it; see the [macOS notes](https://github.com/theDutchmanJames/SlotForgePaddock/blob/main/docs/BUILDING.md).\n- **Parts lists (optional):** attached to this release and supplied separately from the app. See [what they contain and how to import them](https://github.com/theDutchmanJames/SlotForgePaddock/blob/main/parts-lists/README.md).\n\n## Validation\n\n- **Automated tests on Windows:** 1,893 tests. 1,884 passed, none failed, and nine optional tests were skipped.\n- **Syntax checks:** passed for 321 JavaScript files.\n- **Interface smoke test:** passed all 300 checks. This includes new checks for the presentation's caption, controls, countdown line and wipe, and for the cover and Overview photo cards.\n- **Windows package:** every application file was compared with the tagged source and matches.\n",
+      "tag": "v1.10.1",
+      "publishedAt": "2026-12-07T19:01:58Z",
+      "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/tag/v1.10.1",
+      "body": "## New in 1.10.1\n\n- **Workshop boxes open with the car's photo:** each box shows a large photo of the car at the top, with the box number and its state on it (\"Booked in\", \"Work under way\", or amber \"Waiting for parts\").\n  - The service gauge appears in a corner of the photo only when the car has a service reminder.\n  - The car's name, maker and last update sit under the photo, then the job tag and buttons.\n- **A slim strip above the boxes:** one row says how many cars are in the boxes. Waiting for parts, overdue and service due appear only when there is one; otherwise it says \"All clear\".\n- **Pit entry and the Service book** appear only once you have service reminders, so Pit exit (recent work) gets the full width.\n\n## Fixed\n\n- **Workshop counters:** in 1.10.0 the counters above the boxes were stacked as full-width rows. The new Performance tab's styles shared names with the Workshop's; they now have their own.\n\n## Downloads\n\n- **Windows installer:** `SlotForgePaddock-1.10.1-Setup.exe` updates the installed app and keeps your collection and settings.\n- **Windows portable:** `SlotForgePaddock-1.10.1-Portable.exe` runs without installation.\n- **Source:** `SlotForgePaddock-1.10.1-source.zip` is the tagged source: the app, build files and tests.\n- **Linux:** native x64 and ARM64 packages, each as AppImage and .deb.\n- **macOS:** `SlotForgePaddock-1.10.1-mac-universal.dmg` (or the .zip), for Intel and Apple Silicon. The app is not signed with an Apple developer certificate, so macOS asks for approval the first time you open it; see the [macOS notes](https://github.com/theDutchmanJames/SlotForgePaddock/blob/main/docs/BUILDING.md).\n- **Parts lists (optional):** all lists in one download, `SlotForgePaddock-1.10.1-parts-lists.zip`. [What they contain and how to import them](https://github.com/theDutchmanJames/SlotForgePaddock/blob/main/parts-lists/README.md).\n\n## Validation\n\n- **Automated tests on Windows:** 1,914 tests. 1,906 passed, none failed, and eight optional tests were skipped.\n- **Type and syntax checks:** passed.\n- **Interface smoke test:** passed.\n- **Windows package:** checked to contain the updated Workshop and Performance files.\n",
       "assets": [
         {
-          "name": "Avantslot-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Avantslot-Parts-List-11-2026.zip",
-          "size": 105964
-        },
-        {
-          "name": "BRM-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/BRM-Parts-List-11-2026.zip",
-          "size": 171683
-        },
-        {
-          "name": "Carrera-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Carrera-Parts-List-11-2026.zip",
-          "size": 212705
-        },
-        {
-          "name": "Fly-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Fly-Parts-List-11-2026.zip",
-          "size": 99358
-        },
-        {
-          "name": "NSR-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/NSR-Parts-List-11-2026.zip",
-          "size": 242981
-        },
-        {
-          "name": "PCS-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/PCS-Parts-List-11-2026.zip",
-          "size": 74038
-        },
-        {
-          "name": "Policar-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Policar-Parts-List-11-2026.zip",
-          "size": 97883
-        },
-        {
-          "name": "RacerSideways-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/RacerSideways-Parts-List-11-2026.zip",
-          "size": 145206
-        },
-        {
-          "name": "Revoslot-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Revoslot-Parts-List-11-2026.zip",
-          "size": 108392
-        },
-        {
-          "name": "ScaleAuto-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/ScaleAuto-Parts-List-11-2026.zip",
-          "size": 275485
-        },
-        {
-          "name": "Scalextric-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Scalextric-Parts-List-11-2026.zip",
-          "size": 143586
-        },
-        {
           "name": "SHA256SUMS-linux-arm64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/SHA256SUMS-linux-arm64.txt",
-          "size": 215
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.10.1/SHA256SUMS-linux-arm64.txt",
+          "size": 217
         },
         {
           "name": "SHA256SUMS-linux-x64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/SHA256SUMS-linux-x64.txt",
-          "size": 216
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.10.1/SHA256SUMS-linux-x64.txt",
+          "size": 218
         },
         {
           "name": "SHA256SUMS-mac-universal.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/SHA256SUMS-mac-universal.txt",
-          "size": 214
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.10.1/SHA256SUMS-mac-universal.txt",
+          "size": 216
         },
         {
           "name": "SHA256SUMS-windows-source.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/SHA256SUMS-windows-source.txt",
-          "size": 301
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.10.1/SHA256SUMS-windows-source.txt",
+          "size": 304
         },
         {
-          "name": "SlotForgePaddock-1.9.0-linux-amd64.deb",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/SlotForgePaddock-1.9.0-linux-amd64.deb",
-          "size": 103207316
+          "name": "SlotForgePaddock-1.10.1-linux-amd64.deb",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.10.1/SlotForgePaddock-1.10.1-linux-amd64.deb",
+          "size": 103350548
         },
         {
-          "name": "SlotForgePaddock-1.9.0-linux-arm64.AppImage",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/SlotForgePaddock-1.9.0-linux-arm64.AppImage",
-          "size": 131091573
+          "name": "SlotForgePaddock-1.10.1-linux-arm64.AppImage",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.10.1/SlotForgePaddock-1.10.1-linux-arm64.AppImage",
+          "size": 131210329
         },
         {
-          "name": "SlotForgePaddock-1.9.0-linux-arm64.deb",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/SlotForgePaddock-1.9.0-linux-arm64.deb",
-          "size": 98135100
+          "name": "SlotForgePaddock-1.10.1-linux-arm64.deb",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.10.1/SlotForgePaddock-1.10.1-linux-arm64.deb",
+          "size": 98230404
         },
         {
-          "name": "SlotForgePaddock-1.9.0-linux-x86_64.AppImage",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/SlotForgePaddock-1.9.0-linux-x86_64.AppImage",
-          "size": 129837334
+          "name": "SlotForgePaddock-1.10.1-linux-x86_64.AppImage",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.10.1/SlotForgePaddock-1.10.1-linux-x86_64.AppImage",
+          "size": 129956048
         },
         {
-          "name": "SlotForgePaddock-1.9.0-mac-universal.dmg",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/SlotForgePaddock-1.9.0-mac-universal.dmg",
-          "size": 228785219
+          "name": "SlotForgePaddock-1.10.1-mac-universal.dmg",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.10.1/SlotForgePaddock-1.10.1-mac-universal.dmg",
+          "size": 228943437
         },
         {
-          "name": "SlotForgePaddock-1.9.0-mac-universal.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/SlotForgePaddock-1.9.0-mac-universal.zip",
-          "size": 222008220
+          "name": "SlotForgePaddock-1.10.1-mac-universal.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.10.1/SlotForgePaddock-1.10.1-mac-universal.zip",
+          "size": 222122082
         },
         {
-          "name": "SlotForgePaddock-1.9.0-Portable.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/SlotForgePaddock-1.9.0-Portable.exe",
-          "size": 112356617
+          "name": "SlotForgePaddock-1.10.1-parts-lists.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.10.1/SlotForgePaddock-1.10.1-parts-lists.zip",
+          "size": 2280452
         },
         {
-          "name": "SlotForgePaddock-1.9.0-Setup.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/SlotForgePaddock-1.9.0-Setup.exe",
-          "size": 124011470
+          "name": "SlotForgePaddock-1.10.1-Portable.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.10.1/SlotForgePaddock-1.10.1-Portable.exe",
+          "size": 112396153
         },
         {
-          "name": "SlotForgePaddock-1.9.0-source.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/SlotForgePaddock-1.9.0-source.zip",
-          "size": 9846097
+          "name": "SlotForgePaddock-1.10.1-Setup.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.10.1/SlotForgePaddock-1.10.1-Setup.exe",
+          "size": 124099813
         },
         {
-          "name": "SlotingPlus-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/SlotingPlus-Parts-List-11-2026.zip",
-          "size": 191676
-        },
-        {
-          "name": "Slotit-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Slotit-Parts-List-11-2026.zip",
-          "size": 215615
-        },
-        {
-          "name": "Staffs-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Staffs-Parts-List-11-2026.zip",
-          "size": 72842
-        },
-        {
-          "name": "Thunderslot-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Thunderslot-Parts-List-11-2026.zip",
-          "size": 118832
+          "name": "SlotForgePaddock-1.10.1-source.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.10.1/SlotForgePaddock-1.10.1-source.zip",
+          "size": 11200829
         }
       ],
       "partsLists": [
         {
           "name": "Avantslot-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Avantslot-Parts-List-11-2026.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.8.1/Avantslot-Parts-List-11-2026.zip",
           "size": 105964,
-          "release": "v1.9.0"
+          "release": "v1.8.1"
         },
         {
           "name": "BRM-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/BRM-Parts-List-11-2026.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.8.1/BRM-Parts-List-11-2026.zip",
           "size": 171683,
-          "release": "v1.9.0"
+          "release": "v1.8.1"
         },
         {
           "name": "Carrera-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Carrera-Parts-List-11-2026.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.8.1/Carrera-Parts-List-11-2026.zip",
           "size": 212705,
-          "release": "v1.9.0"
+          "release": "v1.8.1"
         },
         {
           "name": "Fly-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Fly-Parts-List-11-2026.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.8.1/Fly-Parts-List-11-2026.zip",
           "size": 99358,
-          "release": "v1.9.0"
+          "release": "v1.8.1"
         },
         {
           "name": "NSR-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/NSR-Parts-List-11-2026.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.8.1/NSR-Parts-List-11-2026.zip",
           "size": 242981,
-          "release": "v1.9.0"
+          "release": "v1.8.1"
         },
         {
           "name": "PCS-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/PCS-Parts-List-11-2026.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.8.1/PCS-Parts-List-11-2026.zip",
           "size": 74038,
-          "release": "v1.9.0"
+          "release": "v1.8.1"
         },
         {
           "name": "Policar-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Policar-Parts-List-11-2026.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.8.1/Policar-Parts-List-11-2026.zip",
           "size": 97883,
-          "release": "v1.9.0"
+          "release": "v1.8.1"
         },
         {
           "name": "RacerSideways-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/RacerSideways-Parts-List-11-2026.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.8.1/RacerSideways-Parts-List-11-2026.zip",
           "size": 145206,
-          "release": "v1.9.0"
+          "release": "v1.8.1"
         },
         {
           "name": "Revoslot-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Revoslot-Parts-List-11-2026.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.8.1/Revoslot-Parts-List-11-2026.zip",
           "size": 108392,
-          "release": "v1.9.0"
+          "release": "v1.8.1"
         },
         {
           "name": "ScaleAuto-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/ScaleAuto-Parts-List-11-2026.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.8.1/ScaleAuto-Parts-List-11-2026.zip",
           "size": 275485,
-          "release": "v1.9.0"
+          "release": "v1.8.1"
         },
         {
           "name": "Scalextric-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Scalextric-Parts-List-11-2026.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.8.1/Scalextric-Parts-List-11-2026.zip",
           "size": 143586,
-          "release": "v1.9.0"
+          "release": "v1.8.1"
         },
         {
           "name": "SlotingPlus-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/SlotingPlus-Parts-List-11-2026.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.8.1/SlotingPlus-Parts-List-11-2026.zip",
           "size": 191676,
-          "release": "v1.9.0"
+          "release": "v1.8.1"
         },
         {
           "name": "Slotit-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Slotit-Parts-List-11-2026.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.8.1/Slotit-Parts-List-11-2026.zip",
           "size": 215615,
-          "release": "v1.9.0"
+          "release": "v1.8.1"
         },
         {
           "name": "Staffs-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Staffs-Parts-List-11-2026.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.8.1/Staffs-Parts-List-11-2026.zip",
           "size": 72842,
-          "release": "v1.9.0"
+          "release": "v1.8.1"
         },
         {
           "name": "Thunderslot-Parts-List-11-2026.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.9.0/Thunderslot-Parts-List-11-2026.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgePaddock/releases/download/v1.8.1/Thunderslot-Parts-List-11-2026.zip",
           "size": 118832,
-          "release": "v1.9.0"
+          "release": "v1.8.1"
         }
       ]
     },
     "Timing": {
-      "tag": "v2.5.2",
-      "publishedAt": "2026-11-26T15:03:50Z",
-      "url": "https://github.com/theDutchmanJames/SlotForgeTiming/releases/tag/v2.5.2",
-      "body": "\n- **Solo:** a new kind of session for driving and testing on your own. One driver and one car, on any lane: Switch lane (the Track Call button, Tab, or the button on the race page) tells Timing which lane the car is on, or it follows the car by itself. Widgets set to the new lane \"Followed\" show the lane the car is on, with the best lap of that lane. The results show your laps by lane and car.\n- **Small things that help on a race night:**\n  - The computer and its screen stay awake while a race is on.\n  - **Ctrl + Shift + lane number** takes back a lap counted by hand.\n  - **Undo DNF** when you check the results.\n  - \"Saving the results…\" while a race is saved.\n  - Phones reconnect at once when you tap \"Reconnecting\", or when they wake up, and the Race Director page names the race and the heat.\n  - Start a race: **Draw lanes** (by lot, with Undo) and **Clear all**; a driver or car already on another lane is greyed out.\n  - The race check says when the setup uses a deleted layout, audio set or system, or a Solo layout without Followed widgets.\n  - Record Book: \"Data as of\" and **Refresh**.\n  - Choice questions work with the arrow keys and Enter.\n- **Race night safety nets:**\n  - Stop in a heat race asks: **End this heat** (then the break and the next heat) or **End the event**.\n  - **Retire car** on every lane card (⋯), also on the phone: the car is listed as DNF and the race no longer waits for it. Undo puts it back.\n  - A **recovery pill** in the race bar says when the race was last saved for recovery, and turns red when that fails.\n  - **Reconnect** in the race bar when the Trackmate or Arduino box drops out.\n  - **Save results to a file** when the results cannot be saved: Import reads it back.\n  - Phones and the second screen: a **Live / Reconnecting** pill, the clock stops on old data, and Race Director buttons show **Sending… / Done**, or why nothing was done.\n- **Fixes from an app-wide check:**\n  - Race-night risks: resuming with DS or plugin timing, remapped pit sensors, the SQLite worker restarting after a crash, a race without a limit, the championship check on Home, imports that doubled races.\n  - The race: an aborted start, the Review laps panel, Space after red, timing hardware locked during a race, track power after a disconnect, a silent Trackmate.\n  - Live screens and phones: reconnecting after an error, staying in step, commands for the right heat, a double-tapped Pause, logins that last, private settings kept off phones.\n  - Speed: the race screen paints less while hidden or in full screen, Home, Results and the Record Book read less.\n- **Changed:** with a Trackmate or Arduino box the track power now goes off at the finish and stays off through the break between heats; it comes back on at the next start.\n\n",
+      "tag": "v2.6.0",
+      "publishedAt": "2026-12-07T17:03:21Z",
+      "url": "https://github.com/theDutchmanJames/SlotForgeTiming/releases/tag/v2.6.0",
+      "body": "\n- **Widget themes: Endurance, Night Race and Heritage.** A whole look for the widgets of a layout (Background › Widgets › Widget theme), or for one widget of its own. A theme is a starting look: a widget's own background, border, colours and fonts still win, and each theme's touches (car-number plate, light trail, roundel, LEADER…) can be switched off. The leader, the leader's gap and the fastest lap are marked.\n- **Effects for every widget, in any theme:** Light trail, Lane wash, Outlined text and Neon glow (text, border and stripe), each with its own strength. Any widget can also have a **Slant** on one or both sides.\n- **All-in-One cards redesigned** in their widget theme, and they scale with the widget: the card picks a wide, standard, square or tall shape, and the lap time grows into the room.\n- **Head to Head:** a new All-in-One card for the fight for a place or two lanes of your choice, with the gap between them, who is closing and by how much a lap.\n- **Race Overview remade as a race board:** a flag block that follows the race, the countdown large, the leader and the fastest lap, and a progress line with every car.\n- **Built-in race layouts:** a race setup without a layout of its own uses race cards in Night Race on one to four lanes (five to eight lanes keep the timing rows). Layouts lists both with Copy to edit.\n- **Start Lights: six new Light styles:** Gantry, LED cluster, Light bar, Neon rings, Classic bulbs and Tower.\n- **Race Clock: an LED board style:** glowing dot-matrix figures, green while racing, yellow under a yellow flag.\n- **Leaderboard rows take the widget theme**, with marks for P1, the leader's gap and the fastest lap; out, pit and penalty rows still show. A design can choose \"Always Classic\".\n- **Widget settings sorted by task:** Arrange, Content, Text, Look, Effects, Race states and Saved styles, with a summary on every closed folder and **Find a setting**. The Leaderboard Editor has them too, with **Preview in** any theme.\n- **Widget Builder:** a Look strip to preview a design in each widget theme, with its effects and slant.\n- **Database › Statistics:** a page for every driver, car and track: figures, form, highlights, the lanes compared, the record as it fell, and every race. The driver pages of the Record Book move here.\n- **Fixed:** a refused Download in the update check now says why; Back while a picture set is being saved; a catalogue refresh from Paddock that could fail halfway; a cancel while the database restarts its worker.\n- **Under the hood:** the app is now written in TypeScript.\n\n",
       "assets": [
         {
           "name": "SHA256SUMS-desktop.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeTiming/releases/download/v2.5.2/SHA256SUMS-desktop.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeTiming/releases/download/v2.6.0/SHA256SUMS-desktop.txt",
           "size": 633
         },
         {
-          "name": "SlotForgeTiming-2.5.2-linux-amd64.deb",
-          "url": "https://github.com/theDutchmanJames/SlotForgeTiming/releases/download/v2.5.2/SlotForgeTiming-2.5.2-linux-amd64.deb",
-          "size": 110081344
+          "name": "SlotForgeTiming-2.6.0-linux-amd64.deb",
+          "url": "https://github.com/theDutchmanJames/SlotForgeTiming/releases/download/v2.6.0/SlotForgeTiming-2.6.0-linux-amd64.deb",
+          "size": 110590832
         },
         {
-          "name": "SlotForgeTiming-2.5.2-linux-x86_64.AppImage",
-          "url": "https://github.com/theDutchmanJames/SlotForgeTiming/releases/download/v2.5.2/SlotForgeTiming-2.5.2-linux-x86_64.AppImage",
-          "size": 136285191
+          "name": "SlotForgeTiming-2.6.0-linux-x86_64.AppImage",
+          "url": "https://github.com/theDutchmanJames/SlotForgeTiming/releases/download/v2.6.0/SlotForgeTiming-2.6.0-linux-x86_64.AppImage",
+          "size": 136547285
         },
         {
-          "name": "SlotForgeTiming-2.5.2-mac-universal.dmg",
-          "url": "https://github.com/theDutchmanJames/SlotForgeTiming/releases/download/v2.5.2/SlotForgeTiming-2.5.2-mac-universal.dmg",
-          "size": 234889288
+          "name": "SlotForgeTiming-2.6.0-mac-universal.dmg",
+          "url": "https://github.com/theDutchmanJames/SlotForgeTiming/releases/download/v2.6.0/SlotForgeTiming-2.6.0-mac-universal.dmg",
+          "size": 235136755
         },
         {
-          "name": "SlotForgeTiming-2.5.2-mac-universal.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgeTiming/releases/download/v2.5.2/SlotForgeTiming-2.5.2-mac-universal.zip",
-          "size": 227945301
+          "name": "SlotForgeTiming-2.6.0-mac-universal.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgeTiming/releases/download/v2.6.0/SlotForgeTiming-2.6.0-mac-universal.zip",
+          "size": 228197542
         },
         {
-          "name": "SlotForgeTiming-2.5.2-Portable-x64.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgeTiming/releases/download/v2.5.2/SlotForgeTiming-2.5.2-Portable-x64.exe",
-          "size": 119060151
+          "name": "SlotForgeTiming-2.6.0-Portable-x64.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgeTiming/releases/download/v2.6.0/SlotForgeTiming-2.6.0-Portable-x64.exe",
+          "size": 119240171
         },
         {
-          "name": "SlotForgeTiming-2.5.2-Setup-x64.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgeTiming/releases/download/v2.5.2/SlotForgeTiming-2.5.2-Setup-x64.exe",
-          "size": 130510533
+          "name": "SlotForgeTiming-2.6.0-Setup-x64.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgeTiming/releases/download/v2.6.0/SlotForgeTiming-2.6.0-Setup-x64.exe",
+          "size": 130714024
         }
       ]
     },
     "Circuit": {
-      "tag": "v0.6.0",
-      "publishedAt": "2026-11-26T16:04:49Z",
-      "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/tag/v0.6.0",
-      "body": "Power taps: plan where the power base and extra feed wires join the track, and check that every lane gets enough power.\n\n## What's new\n\n- **Power taps:** right-click a piece and choose Power base here or Power tap here. B, T1, T2 … appear on the track.\n- **Checked as you build:** Circuit flags any stretch between two feeds that is too long. On plastic track that's 10 m or 15 joints; on routed wood it depends on braid or copper tape.\n- **Suggested taps:** one button adds taps where they are needed, on a straight where possible.\n- **Test sheet:** type the voltage at the power base and at each test point; a lane more than 1 V down is marked.\n- **In the PDF report:** a page with the feeds, the test points on the track picture and the test table.\n- **Also new since v0.4.1:** the new look, better updates, faster saves and the fixes from v0.5.0.\n\n## Details\n\n- The power taps are in the new **Power taps** section of the Track Builder inspector (the lightning bolt). The limits can be changed for each track.\n- The limits are rules of thumb from slot car guides: a feed every 5–10 m and every 12–15 joints on plastic track; braid carries one feed about 30 m, copper tape needs about five times as many. The voltage test is the real check: at any point a lane should stay within 1 V of the power base while a car is running (BSCRA track standard).\n- FreeForm circuits are not supported yet, and the track must be one closed loop to be checked.\n- Power marks are saved with the track. SlotForge Timing opens these tracks as before and ignores the power marks; the design revision does not change when you add taps.\n- Fixed: a \"ResizeObserver loop\" warning when the Track sheet was shown.\n\n## Verification\n\n61 unit test files pass on Windows, including a new one for the power checks. 49 interface tests clicking through the real app pass on Windows. A new interface test marks a power base, adds the suggested tap, enters readings, restarts the app and saves the PDF.\n\n## Install or update\n\n| System | Installer | Portable app |\n| --- | --- | --- |\n| Windows | `SlotForgeCircuit-0.6.0-Setup-x64.exe` | `SlotForgeCircuit-0.6.0-Portable-x64.exe` |\n| macOS (Intel and Apple Silicon) | `SlotForgeCircuit-0.6.0-mac-universal.dmg` | `SlotForgeCircuit-0.6.0-mac-universal.zip` |\n| Linux (x64) | `SlotForgeCircuit-0.6.0-linux-amd64.deb` | `SlotForgeCircuit-0.6.0-linux-x86_64.AppImage` |\n| Linux (ARM) | `SlotForgeCircuit-0.6.0-linux-arm64.deb` | `SlotForgeCircuit-0.6.0-linux-arm64.AppImage` |\n\nCircuit is not code-signed: on Windows choose **More info → Run anyway**, or right-click the downloaded file → **Properties** → **Unblock**; on macOS right-click the app and choose **Open** the first time; on Linux mark the AppImage as executable (`chmod +x`). The SHA256SUMS files list each download's checksum.\n\nInstall over 0.5.0 or 0.4.1 as before: your saved tracks and packs stay where they are. Storage formats and the SlotForge Timing integration are unchanged.\n",
+      "tag": "v0.8.0",
+      "publishedAt": "2026-12-07T13:36:14Z",
+      "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/tag/v0.8.0",
+      "body": "A calmer, clearer look, based on a design review of every section.\r\n\r\n## What's new\r\n\r\n- **One accent colour:** red now marks only the main action, the selection and where you are. Switched-on tools like Snap show a small green light instead.\r\n- **Selection tools float over the canvas:** Rotate, Mirror, Duplicate, Delete and Layer order appear over the track while something is selected, and stay out of the way otherwise.\r\n- **One save indicator:** the save state sits by the track name. The storage light in the top bar only appears when something needs your attention.\r\n- **Easier to read:** panel and card titles are in plain sentence case, and facts lines like \"18 pieces · 5.21 m\" use the normal font.\r\n- **Track Builder sidebars:** the piece list is wider, so pack names are no longer cut off. The icon tabs on the right show their name as soon as you point at them.\r\n- **Routed Wood:** an empty layout starts with \"Start a layout\". The routed profile now applies as you change it, and each change is one step that Undo takes back.\r\n- **FreeForm:** one guide strip with Back, the five steps, Next and All settings, and a smaller drawer with just the current step's controls. \"Cancel\" is now **Discard drawing**.\r\n- **Track Packs:** every pack is in view, in wrapping rows instead of a sideways scroller.\r\n- **Settings:** switches have a clear off state. The Light/Dark buttons left the top bar; every theme is still in Settings.\r\n\r\n## Verification\r\n\r\n62 unit test files and 49 interface tests clicking through the real app pass on Windows, plus the start-up check. The stylesheets were merged into one, and every element's computed style in all seven sections matched before the new look was applied.\r\n\r\n## Install or update\r\n\r\n| System | Installer | Portable app |\r\n| --- | --- | --- |\r\n| Windows | `SlotForgeCircuit-0.8.0-Setup-x64.exe` | `SlotForgeCircuit-0.8.0-Portable-x64.exe` |\r\n| macOS (Intel and Apple Silicon) | `SlotForgeCircuit-0.8.0-mac-universal.dmg` | `SlotForgeCircuit-0.8.0-mac-universal.zip` |\r\n| Linux (x64) | `SlotForgeCircuit-0.8.0-linux-amd64.deb` | `SlotForgeCircuit-0.8.0-linux-x86_64.AppImage` |\r\n| Linux (ARM) | `SlotForgeCircuit-0.8.0-linux-arm64.deb` | `SlotForgeCircuit-0.8.0-linux-arm64.AppImage` |\r\n\r\nCircuit is not code-signed: on Windows choose **More info → Run anyway**, or right-click the downloaded file → **Properties** → **Unblock**; on macOS right-click the app and choose **Open** the first time; on Linux mark the AppImage as executable (`chmod +x`). The SHA256SUMS files list each download's checksum.\r\n\r\nInstall over 0.7.0 or earlier as before: your saved tracks and packs stay where they are. Storage formats and the SlotForge Timing integration are unchanged.\r\n",
       "assets": [
         {
           "name": "SHA256SUMS-linux-arm64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.6.0/SHA256SUMS-linux-arm64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.8.0/SHA256SUMS-linux-arm64.txt",
           "size": 215
         },
         {
           "name": "SHA256SUMS-linux-x64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.6.0/SHA256SUMS-linux-x64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.8.0/SHA256SUMS-linux-x64.txt",
           "size": 216
         },
         {
           "name": "SHA256SUMS-mac-universal.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.6.0/SHA256SUMS-mac-universal.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.8.0/SHA256SUMS-mac-universal.txt",
           "size": 214
         },
         {
           "name": "SHA256SUMS-win-x64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.6.0/SHA256SUMS-win-x64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.8.0/SHA256SUMS-win-x64.txt",
           "size": 209
         },
         {
-          "name": "SlotForgeCircuit-0.6.0-linux-amd64.deb",
-          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.6.0/SlotForgeCircuit-0.6.0-linux-amd64.deb",
-          "size": 109380276
+          "name": "SlotForgeCircuit-0.8.0-linux-amd64.deb",
+          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.8.0/SlotForgeCircuit-0.8.0-linux-amd64.deb",
+          "size": 109615244
         },
         {
-          "name": "SlotForgeCircuit-0.6.0-linux-arm64.AppImage",
-          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.6.0/SlotForgeCircuit-0.6.0-linux-arm64.AppImage",
-          "size": 136114205
+          "name": "SlotForgeCircuit-0.8.0-linux-arm64.AppImage",
+          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.8.0/SlotForgeCircuit-0.8.0-linux-arm64.AppImage",
+          "size": 136413564
         },
         {
-          "name": "SlotForgeCircuit-0.6.0-linux-arm64.deb",
-          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.6.0/SlotForgeCircuit-0.6.0-linux-arm64.deb",
-          "size": 104330104
+          "name": "SlotForgeCircuit-0.8.0-linux-arm64.deb",
+          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.8.0/SlotForgeCircuit-0.8.0-linux-arm64.deb",
+          "size": 104524912
         },
         {
-          "name": "SlotForgeCircuit-0.6.0-linux-x86_64.AppImage",
-          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.6.0/SlotForgeCircuit-0.6.0-linux-x86_64.AppImage",
-          "size": 134902630
+          "name": "SlotForgeCircuit-0.8.0-linux-x86_64.AppImage",
+          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.8.0/SlotForgeCircuit-0.8.0-linux-x86_64.AppImage",
+          "size": 135197946
         },
         {
-          "name": "SlotForgeCircuit-0.6.0-mac-universal.dmg",
-          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.6.0/SlotForgeCircuit-0.6.0-mac-universal.dmg",
-          "size": 233686581
+          "name": "SlotForgeCircuit-0.8.0-mac-universal.dmg",
+          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.8.0/SlotForgeCircuit-0.8.0-mac-universal.dmg",
+          "size": 233951865
         },
         {
-          "name": "SlotForgeCircuit-0.6.0-mac-universal.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.6.0/SlotForgeCircuit-0.6.0-mac-universal.zip",
-          "size": 227312865
+          "name": "SlotForgeCircuit-0.8.0-mac-universal.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.8.0/SlotForgeCircuit-0.8.0-mac-universal.zip",
+          "size": 227585195
         },
         {
-          "name": "SlotForgeCircuit-0.6.0-Portable-x64.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.6.0/SlotForgeCircuit-0.6.0-Portable-x64.exe",
-          "size": 118553379
+          "name": "SlotForgeCircuit-0.8.0-Portable-x64.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.8.0/SlotForgeCircuit-0.8.0-Portable-x64.exe",
+          "size": 118720376
         },
         {
-          "name": "SlotForgeCircuit-0.6.0-Setup-x64.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.6.0/SlotForgeCircuit-0.6.0-Setup-x64.exe",
-          "size": 130104796
+          "name": "SlotForgeCircuit-0.8.0-Setup-x64.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgeCircuit/releases/download/v0.8.0/SlotForgeCircuit-0.8.0-Setup-x64.exe",
+          "size": 130332579
         }
       ]
     },
     "Telemetry": {
-      "tag": "v0.15.0",
-      "publishedAt": "2026-11-22T16:04:16Z",
-      "url": "https://github.com/theDutchmanJames/SlotForgeTelemetry/releases/tag/v0.15.0",
-      "body": "**SlotForge Telemetry 0.15.0 rebuilds the app around your laps and your changes: every run on one Laps wall, a Setups page that says what a change does, a Library binder, a new Track day, and the shared SlotForge look.**\n\n### Laps: every run on one wall\n\nSix lap pages are now one. Pick a car, then a track and lane, and every run lands on one wall, whether it came from Paddock, Track day or was typed in. Each lap is a coloured square, from green at the record to red. The page also shows the record, the pace now, how much you gained, what changed between runs (such as *pinion 9 → 10*) and which changes moved the pace. Every run can have a note and a kind (Practice, Race, …), kept apart from imported races.\n\n### Setups: what does this change do?\n\nAnalyze is now **Setups**. Compare up to three setups, including the workbench as it is now, to see a change before you save it. You get a plain verdict (\"quicker on the straight, pulls less out of a corner\"), the inputs you changed, and only the results that moved, marked green or red. There is also a new result: pull per kg.\n\n### Library, Track day, Driver Feedback and the workbench\n\n- **Library:** every setup in one list, grouped by car, with the best lap driven on that gearing. Star favourites, tick several to compare, export or delete them, and find cars and tracks on the same page.\n- **Track day:** each run of the day is a column. Change pinion, gear, weight and tyre with + and − (Telemetry records the change for you), type one lap per box, and use *Keep this change* to put the quickest run's setup back on the workbench.\n- **Driver Feedback:** one page that builds up as you answer: picture cards for what the car does, short questions, a checklist, then three suggestions. One click sends a suggestion to Track day.\n- **Workbench:** each input sits beside the results it affects. Once the setup is saved, each row shows what your change did.\n- **Calculation Map:** a clickable map of how your inputs become results, with each formula filled in with your numbers. A **?** next to a number opens it.\n- **Connect to Paddock:** one card shows whether you are connected and the one action you need, plus your last eight imports.\n\n### The SlotForge look\n\nTelemetry now shares its style with Timing and Paddock: the same title and number fonts, buttons, focus ring and tables, a slim top bar with status lights, and a Settings side list with quick unit toggles.\n\n### Updates\n\nTelemetry looks for a new version once at start. A window shows what is new and can download the file for your copy into your Downloads folder, with progress and a completeness check. Nothing is ever installed automatically, and **Settings → Updates** has *Check now* and a switch for the check.\n\n### Safer data and fixes\n\n- **Restores:** a restore interrupted by a crash or power cut is finished at the next start, so your data is never a mix of old and new. A full disk changes nothing. A backup with one unreadable file can still be restored.\n- **Paddock imports:** a dropped connection during an import from Paddock on this computer now changes nothing, instead of saving with races missing.\n- **Saves:** Telemetry tries again when Windows briefly holds a file, and clears leftovers of cut-off saves at start.\n- **Library size and speed:** the Library now holds 500+ setups (it filled up at about 300), reads a large library about six times faster, and searches runs more quickly.\n- **Smaller fixes:** source links under Driver Feedback advice open in your browser, a hidden invalid value no longer blocks Save without a message, values stay in your units, and about a dozen other page fixes.\n\n### Review and compatibility\n\nLocal validation passed 292 automated tests and all 24 desktop suites. It also included new random-action and crash tests, network-cut tests, a 45-minute long run and a random-click run through the whole app.\n\nExisting setups, lap data and backups remain readable. Favourites and run notes are stored so that older versions open the files and ignore them.\n\n### Choose your download\n\nThe Windows files have new names, the same pattern as the other SlotForge apps.\n\n| Computer | File in Assets |\n| --- | --- |\n| Windows, 64-bit Intel/AMD | **SlotForgeTelemetry-0.15.0-Setup-x64.exe**: installs with Start menu and desktop shortcuts. Or **…-Portable-x64.exe** to run without installing. |\n| Apple Silicon or Intel Mac | **SlotForgeTelemetry-0.15.0-mac-universal.dmg**: open and drag into Applications. The ZIP contains the same app. |\n| Ubuntu / Debian / Mint, x64 | **SlotForgeTelemetry-0.15.0-linux-amd64.deb**: open with your software installer. |\n| Other Linux desktops, x64 | **SlotForgeTelemetry-0.15.0-linux-x86_64.AppImage**: allow execution in Properties, then open. |\n\nGitHub's **Source code** archives are for developers. **SHA256SUMS.txt** contains checksums for the downloads.\n\n### Updating\n\nClose Telemetry and replace the old application with the new download, or run the installer. Your data is kept, and Telemetry makes a backup automatically.\n\nSee the [installation instructions](https://github.com/theDutchmanJames/SlotForgeTelemetry#how-to-install) for platform-specific help. Windows and macOS builds are not publisher-signed or notarized; the README explains the operating-system prompts.\n",
+      "tag": "v0.16.0",
+      "publishedAt": "2026-12-07T16:15:49Z",
+      "url": "https://github.com/theDutchmanJames/SlotForgeTelemetry/releases/tag/v0.16.0",
+      "body": "**SlotForge Telemetry 0.16.0 is built around the car you are working on. Its places are Bench, Track, Logbook, Driver Feedback and the Garage, in the same SlotForge look. The calculations and your saved data are unchanged.**\n\n### One car, three places\n\n- **The car at the top:** the header shows the car of the setup you are working on. Click it to switch car (its latest saved setup opens, after asking) or to see every car in the Garage. Next to it are **Bench**, **Track**, **Logbook** and **Driver Feedback**, then the status lights, light or dark, and a **Settings** cog.\n- **Bench** (was Telemetry): top speed and pull out of a corner at the top, each with what changed against the saved setup and a plain verdict of the change. A bar shows where the gearing sits between speed and pull, and there are quick − / + buttons for pinion, gear, rear tyre and weight. Every input and result is still below.\n- **Track** (was Track day): the day's runs stand on a slot lane. Each run has **How did it feel?**, which opens Driver Feedback for that run.\n- **Logbook** (was Laps and Setups): **Laps** and **Setups** under one row of tabs. The heading says what the car gained, for example \"0.358 s a lap quicker since 18 Sep\", and the Logbook follows the car on the Bench.\n- **Garage** (was Library): a card per car with its setups, best lap and last run, and **Open on the Bench**. The setup list and Cars & tracks are below, as before.\n- **Driver Feedback** stays a place of its own: start from the problem and work through the steps.\n- Old links and bookmarks still open the right place, and texts that named the old pages now name the new ones.\n\n### Review and compatibility\n\nLocal validation passed 294 automated tests, all 24 desktop suites and a 10-minute random-click run (5,240 actions, no problems). Start-up is as fast as in 0.15.1.\n\nSetups, lap data, settings and backups are unchanged and stay readable by 0.15.1.\n\n### Choose your download\n\n| Computer | File in Assets |\n| --- | --- |\n| Windows, 64-bit Intel/AMD | **SlotForgeTelemetry-0.16.0-Setup-x64.exe**: installs with Start menu and desktop shortcuts. Or **…-Portable-x64.exe** to run without installing. |\n| Apple Silicon or Intel Mac | **SlotForgeTelemetry-0.16.0-mac-universal.dmg**: open and drag into Applications. The ZIP contains the same app. |\n| Ubuntu / Debian / Mint, x64 | **SlotForgeTelemetry-0.16.0-linux-amd64.deb**: open with your software installer. |\n| Other Linux desktops, x64 | **SlotForgeTelemetry-0.16.0-linux-x86_64.AppImage**: allow execution in Properties, then open. |\n\nGitHub's **Source code** archives are for developers. **SHA256SUMS.txt** contains checksums for the downloads.\n\n### Updating\n\nClose Telemetry and replace the old application with the new download, or run the installer. Your data is kept, and Telemetry makes a backup automatically.\n\nSee the [installation instructions](https://github.com/theDutchmanJames/SlotForgeTelemetry#how-to-install) for platform-specific help. Windows and macOS builds are not publisher-signed or notarized; the README explains the operating-system prompts.\n",
       "assets": [
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeTelemetry/releases/download/v0.15.0/SHA256SUMS.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeTelemetry/releases/download/v0.16.0/SHA256SUMS.txt",
           "size": 657
         },
         {
-          "name": "SlotForgeTelemetry-0.15.0-linux-amd64.deb",
-          "url": "https://github.com/theDutchmanJames/SlotForgeTelemetry/releases/download/v0.15.0/SlotForgeTelemetry-0.15.0-linux-amd64.deb",
-          "size": 101329872
+          "name": "SlotForgeTelemetry-0.16.0-linux-amd64.deb",
+          "url": "https://github.com/theDutchmanJames/SlotForgeTelemetry/releases/download/v0.16.0/SlotForgeTelemetry-0.16.0-linux-amd64.deb",
+          "size": 101621284
         },
         {
-          "name": "SlotForgeTelemetry-0.15.0-linux-x86_64.AppImage",
-          "url": "https://github.com/theDutchmanJames/SlotForgeTelemetry/releases/download/v0.15.0/SlotForgeTelemetry-0.15.0-linux-x86_64.AppImage",
-          "size": 126391299
+          "name": "SlotForgeTelemetry-0.16.0-linux-x86_64.AppImage",
+          "url": "https://github.com/theDutchmanJames/SlotForgeTelemetry/releases/download/v0.16.0/SlotForgeTelemetry-0.16.0-linux-x86_64.AppImage",
+          "size": 126411832
         },
         {
-          "name": "SlotForgeTelemetry-0.15.0-mac-universal.dmg",
-          "url": "https://github.com/theDutchmanJames/SlotForgeTelemetry/releases/download/v0.15.0/SlotForgeTelemetry-0.15.0-mac-universal.dmg",
-          "size": 225400631
+          "name": "SlotForgeTelemetry-0.16.0-mac-universal.dmg",
+          "url": "https://github.com/theDutchmanJames/SlotForgeTelemetry/releases/download/v0.16.0/SlotForgeTelemetry-0.16.0-mac-universal.dmg",
+          "size": 225394849
         },
         {
-          "name": "SlotForgeTelemetry-0.15.0-mac-universal.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgeTelemetry/releases/download/v0.15.0/SlotForgeTelemetry-0.15.0-mac-universal.zip",
-          "size": 218739059
+          "name": "SlotForgeTelemetry-0.16.0-mac-universal.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgeTelemetry/releases/download/v0.16.0/SlotForgeTelemetry-0.16.0-mac-universal.zip",
+          "size": 218754152
         },
         {
-          "name": "SlotForgeTelemetry-0.15.0-Portable-x64.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgeTelemetry/releases/download/v0.15.0/SlotForgeTelemetry-0.15.0-Portable-x64.exe",
-          "size": 110871074
+          "name": "SlotForgeTelemetry-0.16.0-Portable-x64.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgeTelemetry/releases/download/v0.16.0/SlotForgeTelemetry-0.16.0-Portable-x64.exe",
+          "size": 110863436
         },
         {
-          "name": "SlotForgeTelemetry-0.15.0-Setup-x64.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgeTelemetry/releases/download/v0.15.0/SlotForgeTelemetry-0.15.0-Setup-x64.exe",
-          "size": 121881758
+          "name": "SlotForgeTelemetry-0.16.0-Setup-x64.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgeTelemetry/releases/download/v0.16.0/SlotForgeTelemetry-0.16.0-Setup-x64.exe",
+          "size": 121877305
         }
       ]
     },
     "Livery": {
-      "tag": "v1.5.0",
-      "publishedAt": "2026-11-22T15:58:41Z",
-      "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/tag/v1.5.0",
-      "body": "**SlotForge Livery 1.5.0 — The new look**\n\n**A calmer look, rebuilt screens and stock cars to paint straight away**\n\n## What's new\n\n- **New look:** Graphite colours, new type and calmer buttons throughout Livery, with Light/Dark in the top right.\n- **Paint Studio and Garage:** a Workbench layout, and one Garage page for cars, liveries, the library, the Trash and backups.\n- **Showroom:** nine stock cars to paint when you don't have a drawing of your own.\n- **Entries:** one livery on many cars, each with its own number and name.\n- **Colours and printing:** livery colours with real paints and a shopping list, and a Print pack saved as one PDF.\n- **Safer and faster:** exports and backups survive a crash, and the inspector and Print pack are much quicker.\n\n## Everything in this release\n\n**Look**\n- A full restyle: Graphite colours, Barlow and Roboto Mono, flat buttons, quieter selections, and redesigned dialogs, Settings, Help and the welcome screen.\n- The Light/Dark switch is back in the top right corner.\n\n**Screens rebuilt**\n- **Paint Studio:** Workbench layout with Layers on the left, view tabs, Selection and Workshop tabs, a quick bar and a right-click menu.\n- **Garage:** one page for cars, liveries, the library, the Trash and backups.\n- **Car setup:** a guided, step-by-step preparation of a new car.\n- **Colours:** livery colours with real paints, the paints you own and a shopping list.\n- **Print pack:** pick and order the pages, then save them as one PDF.\n- **Side by side:** edit two sides together, mirrored or the same.\n- **Help on the spot:** help for the screen you are on (F1), tours and a keyboard sheet.\n- **Start page:** a proper welcome when you open Livery.\n- **Arrivals:** imported packages arrive in the Garage, where you can check them or send them back.\n- **Rescue window:** if the library cannot be read, Livery finds your backups and brings one back.\n\n**New**\n- **Entries:** one livery, many cars, each with its own number and name.\n- **Showroom:** nine stock cars ready to paint.\n- **Update window:** replaces the daily update check, shows what's new and downloads the update for you.\n\n**Speed**\n- The inspector is about five times faster; the Print pack draws about eight times faster.\n- Side by side, Panel Studio and exports are quicker.\n\n**Fixes**\n- Exports and backups no longer damage an earlier file if Livery stops while writing; an interrupted restore leaves nothing behind.\n- Typing a name and then clicking other artwork no longer renames the wrong piece.\n- Liveries saved by older versions get their Garage summary rebuilt, so the Garage can group them.\n- Two library items with the same id can no longer be merged silently.\n- Opening a file that is not a Livery package gives a plain message.\n- Many smaller fixes from a full review.\n\n## Downloads\n\nEvery system has both an **installer** and a **portable app**:\n\n- **Windows:** `…-windows-x64-setup.exe` (installer) or `…-windows-x64-portable.exe`.\n- **macOS**, when supplied: `.dmg` (installer) or `.zip` (portable), for Intel (`x64`) and Apple silicon (`arm64`).\n- **Linux:** `.deb` (installer) or `.AppImage` (portable), for x64 and arm64.\n\nBoth open the same library on a computer, so you can switch between them. EPS/PDF conversion is bundled and works offline. No account is required. Windows applications are unsigned; macOS packages are not notarised.\n\n## Updating\n\nYour existing library stays in the same location and opens as before. Designs that use the new features, such as Entries, may not show fully in older versions.\n\n## Verification and source\n\nRelease assets are published only after their native build and packaged checks pass. This release also adds random-save, crash, random-click and coverage tests.\n\nLivery is licensed under **GNU AGPL version 3 or later**. Corresponding source archives, build instructions and checksums accompany the downloads.\n",
+      "tag": "v1.7.0",
+      "publishedAt": "2026-12-07T16:12:32Z",
+      "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/tag/v1.7.0",
+      "body": "**SlotForge Livery 1.7.0 — A calmer, clearer look**\n\n**Every screen redesigned: less noise, plainer words, the tools where you expect them**\n\n## What's new\n\n- **Calmer look:** red only marks the main button, the chosen item and focus; spacing and text sizes are even everywhere.\n- **Plainer words:** \"livery\" everywhere, plus \"Save as design\", \"Set up car\", \"Artwork\" and \"Back to ‹livery›\".\n- **Paint Studio:** named status-bar switches, a one-line step tip, and layer order in the right-click menu.\n- **Garage:** every livery card has an Open button; the side column only shows once you pick a livery.\n- **Paint matching:** clear coats and varnish are no longer offered as a match for white.\n\n## Everything in this release\n\n**Look**\n- One accent colour: selected rows, chips and layers are grey; red is kept for the main button and focus.\n- The selection box on the canvas is blue, so it shows on red artwork.\n- Spacing and text sizes follow one fixed scale; card titles, windows and pop-ups look the same on every screen.\n- The Start page has one main button and a calmer drop area.\n\n**Paint Studio**\n- The top bar shows \"‹ Garage\" and the livery's name.\n- \"Save as design\" moved into the Print & export menu.\n- The Snap, Grid, Rulers and Finish switches are labelled.\n- The step tip is a single line in the status bar; permanent hints became tooltips.\n- Layer order and Copy/Paste appearance moved to the right-click menu, which adds Bring forward and Send backward.\n- The right-hand panel always shows a tab, and the selected layer's own folder comes first.\n- Livery colours show their real paint name.\n\n**Words and fixes**\n- Counts read correctly (\"1 livery\", \"3 items\").\n- An empty shopping list says \"No paints chosen yet\".\n- Car setup says \"Finish later\" and explains why Next is switched off.\n- The Garage search icon no longer covers the text.\n\n## Downloads\n\nEvery system has both an **installer** and a **portable app**:\n\n- **Windows:** `…-windows-x64-setup.exe` (installer) or `…-windows-x64-portable.exe`.\n- **macOS**, when supplied: `.dmg` (installer) or `.zip` (portable), for Intel (`x64`) and Apple silicon (`arm64`).\n- **Linux:** `.deb` (installer) or `.AppImage` (portable), for x64 and arm64.\n\nBoth open the same library on a computer, so you can switch between them. EPS/PDF conversion is bundled and works offline. No account is required. Windows applications are unsigned; macOS packages are not notarised.\n\n## Updating\n\nYour existing library stays in the same location and opens as before, and 1.6.0 can still open it.\n\n## Verification and source\n\nRelease assets are published only after their native build and packaged checks pass.\n\nLivery is licensed under **GNU AGPL version 3 or later**. Corresponding source archives, build instructions and checksums accompany the downloads.\n",
       "assets": [
         {
           "name": "BUILDING.md",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/BUILDING.md",
-          "size": 10582
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/BUILDING.md",
+          "size": 13808
         },
         {
           "name": "ghostscript-10.08.0.tar.xz",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/ghostscript-10.08.0.tar.xz",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/ghostscript-10.08.0.tar.xz",
           "size": 69197208
         },
         {
           "name": "mupdf-1.28.1-complete-source.tar.gz",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/mupdf-1.28.1-complete-source.tar.gz",
-          "size": 95480400
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/mupdf-1.28.1-complete-source.tar.gz",
+          "size": 95455444
         },
         {
           "name": "MUPDF-SOURCE-REVISIONS.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/MUPDF-SOURCE-REVISIONS.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/MUPDF-SOURCE-REVISIONS.txt",
           "size": 1375
         },
         {
           "name": "SHA256SUMS-linux-arm64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SHA256SUMS-linux-arm64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SHA256SUMS-linux-arm64.txt",
           "size": 213
         },
         {
           "name": "SHA256SUMS-linux-x64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SHA256SUMS-linux-x64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SHA256SUMS-linux-x64.txt",
           "size": 214
         },
         {
           "name": "SHA256SUMS-mac-arm64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SHA256SUMS-mac-arm64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SHA256SUMS-mac-arm64.txt",
           "size": 204
         },
         {
           "name": "SHA256SUMS-mac-x64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SHA256SUMS-mac-x64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SHA256SUMS-mac-x64.txt",
           "size": 200
         },
         {
           "name": "SHA256SUMS-sources.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SHA256SUMS-sources.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SHA256SUMS-sources.txt",
           "size": 462
         },
         {
           "name": "SHA256SUMS-windows-x64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SHA256SUMS-windows-x64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SHA256SUMS-windows-x64.txt",
           "size": 223
         },
         {
-          "name": "SlotForgeLivery-1.5.0-linux-amd64.deb",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SlotForgeLivery-1.5.0-linux-amd64.deb",
-          "size": 122558988
+          "name": "SlotForgeLivery-1.7.0-linux-amd64.deb",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SlotForgeLivery-1.7.0-linux-amd64.deb",
+          "size": 122565372
         },
         {
-          "name": "SlotForgeLivery-1.5.0-linux-arm64.AppImage",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SlotForgeLivery-1.5.0-linux-arm64.AppImage",
-          "size": 150744742
+          "name": "SlotForgeLivery-1.7.0-linux-arm64.AppImage",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SlotForgeLivery-1.7.0-linux-arm64.AppImage",
+          "size": 150769064
         },
         {
-          "name": "SlotForgeLivery-1.5.0-linux-arm64.deb",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SlotForgeLivery-1.5.0-linux-arm64.deb",
-          "size": 117165816
+          "name": "SlotForgeLivery-1.7.0-linux-arm64.deb",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SlotForgeLivery-1.7.0-linux-arm64.deb",
+          "size": 117173056
         },
         {
-          "name": "SlotForgeLivery-1.5.0-linux-x86_64.AppImage",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SlotForgeLivery-1.5.0-linux-x86_64.AppImage",
-          "size": 149586287
+          "name": "SlotForgeLivery-1.7.0-linux-x86_64.AppImage",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SlotForgeLivery-1.7.0-linux-x86_64.AppImage",
+          "size": 149610605
         },
         {
-          "name": "SlotForgeLivery-1.5.0-mac-arm64.dmg",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SlotForgeLivery-1.5.0-mac-arm64.dmg",
-          "size": 142680019
+          "name": "SlotForgeLivery-1.7.0-mac-arm64.dmg",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SlotForgeLivery-1.7.0-mac-arm64.dmg",
+          "size": 142717834
         },
         {
-          "name": "SlotForgeLivery-1.5.0-mac-arm64.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SlotForgeLivery-1.5.0-mac-arm64.zip",
-          "size": 138564285
+          "name": "SlotForgeLivery-1.7.0-mac-arm64.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SlotForgeLivery-1.7.0-mac-arm64.zip",
+          "size": 138583886
         },
         {
-          "name": "SlotForgeLivery-1.5.0-mac-x64.dmg",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SlotForgeLivery-1.5.0-mac-x64.dmg",
-          "size": 150376033
+          "name": "SlotForgeLivery-1.7.0-mac-x64.dmg",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SlotForgeLivery-1.7.0-mac-x64.dmg",
+          "size": 150371739
         },
         {
-          "name": "SlotForgeLivery-1.5.0-mac-x64.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SlotForgeLivery-1.5.0-mac-x64.zip",
-          "size": 146216978
+          "name": "SlotForgeLivery-1.7.0-mac-x64.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SlotForgeLivery-1.7.0-mac-x64.zip",
+          "size": 146236567
         },
         {
-          "name": "SlotForgeLivery-1.5.0-windows-x64-portable.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SlotForgeLivery-1.5.0-windows-x64-portable.exe",
-          "size": 130847779
+          "name": "SlotForgeLivery-1.7.0-windows-x64-portable.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SlotForgeLivery-1.7.0-windows-x64-portable.exe",
+          "size": 130845658
         },
         {
-          "name": "SlotForgeLivery-1.5.0-windows-x64-setup.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SlotForgeLivery-1.5.0-windows-x64-setup.exe",
-          "size": 142127251
+          "name": "SlotForgeLivery-1.7.0-windows-x64-setup.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SlotForgeLivery-1.7.0-windows-x64-setup.exe",
+          "size": 142140582
         },
         {
           "name": "SlotForgeLivery-source.tar.gz",
-          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.5.0/SlotForgeLivery-source.tar.gz",
-          "size": 8652215
+          "url": "https://github.com/theDutchmanJames/SlotForgeLivery/releases/download/v1.7.0/SlotForgeLivery-source.tar.gz",
+          "size": 9952283
         }
       ]
     },
     "Decals": {
-      "tag": "v0.4.0",
-      "publishedAt": "2026-11-22T17:13:14Z",
-      "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/tag/v0.4.0",
-      "body": "**Platform availability:** Windows x64, macOS Intel, Linux x64 and Linux ARM64 are included. Native Apple Silicon downloads are built separately and added after testing.\n\n# SlotForge Decals 0.4.0\n\nEvery screen redone, a new look shared with SlotForge Timing and Paddock, four more cars, and many fixes for safer saving and faster arranging.\n\n## What's new\n\n- **Workshop:** Decals now opens on a start page with all your sheets, their history and deleted sheets to recover.\n- **Editor remade:** a slim top bar, a tool rail, Library/Layers/Pages tabs, Find (Ctrl+K) and a floating car fit check.\n- **New pages:** a Decal Library with shelves and tags, a Car page to place the livery, and Print & share step by step.\n- **Make on the sheet:** type text, racing numbers and shapes straight on the sheet; one Import bay for all artwork.\n- **Four more cars:** classic and modern formula cars, a modern endurance prototype and a stock car.\n- **Safer and faster:** autosave during non-stop editing, Undo on notices, and auto-arrange about 100× faster.\n\n## A new look\n\n- Calmer and clearer, shared with SlotForge Timing and Paddock: flat buttons, one red accent, **Barlow Condensed** titles and **Roboto Mono** numbers. Both fonts only style the app; your sheets and their fonts are untouched.\n- The saved state is coloured: green when saved, yellow while saving, red if saving failed.\n\n## Every screen redone\n\n- **Workshop:** continue the open sheet, or start new: blank, from an image, from a shared file or the example. Every saved sheet with search, pin and filters, and a panel to open, rename, duplicate, share, pin, delete and see its history. Deleted sheets and snapshots can be recovered.\n- **Editor:** a slim top bar with Find (Ctrl+K) and Export PDF; a tool rail with one-key shortcuts; Library, Layers and Pages tabs on the left; Decal, Layout and Sheet & paper tabs on the right. A selection bar above the selected decals, layers with thumbnails and locks, page thumbnails, and a zoom percentage with an actual-size button.\n- **Import bay:** one window for all artwork, in steps: choose pages (PDF/EPS pages as separate decals), clean up, image or vector (trace), and size & place (on the car, quick sizes, 1, 2 or 4 copies).\n- **Making artwork:** Text, Number and Shape: click to drop, drag to size, or Enter for free space. Type directly on the sheet with a small text bar. Racing numbers in rows, Recolour inside the Decal tab, and Edit vector over the sheet.\n- **Decal Library page:** shelves for all, favourites, recently used, tags, untagged and each kind. Cards at the sheet's scale or true size. A details panel with tags, creator, sizes at 1:24, 1:32 and 1:43, and which sheets use the decal. Select several, and drag cards onto a tag shelf to tag them.\n- **Layout tab:** align and space with exact spacing (with a note against the cutting gap), repeat with ghosts on the sheet, Most that fit, Fill the free space, page counts, and auto-arrange with a before/after preview.\n- **Car page:** the whole livery on the side and top views, each decal at its printed size; drag to place and resize. Nine car bodies, or your own model from a photo.\n- **Print & share page:** check the sheet (with one-click fixes), test print and measure, print on decal paper with white ink and cut lines, cut out for Silhouette, Cricut or ScanNCut, and share & back up.\n- **Settings page:** the look, what Decals opens on, backups with a reminder, storage and updates. **Help** with three-step how-tos, Show me, and search. A **Fonts** tab with sample text, embedded fonts with clean-up, included fonts and computer fonts.\n- **Clearer windows:** \"Delete this?\" windows say what will happen and what stays safe. Trouble cards start with \"Your work is safe\". Up to three notices at once, with Undo; a deleted sheet offers Recover.\n\n## Update window\n\n- About 5 seconds after Decals starts, it asks GitHub once whether a newer version is out. If there is one, a window shows the version, what is new in it, and the file for your copy (installer, portable app, disk image, AppImage or .deb).\n- **Download** saves that file in your Downloads folder and checks it against the release; **Show in folder** then shows where it is. Decals never opens or installs it: close Decals and install it yourself.\n- **Skip this version** hides the window until a newer version appears. **Settings → Updates** has Check now, and an on/off switch for the check at start.\n- The Windows downloads are now named `Setup-x64.exe` and `Portable-x64.exe`, as in the other SlotForge apps.\n\n## Fixes and speed\n\n- **Safer saving:** auto-arrange and Undo no longer work from an out-of-date sheet; non-stop editing is now saved at most 2.5 seconds after the first change; closing right after an edit still saves it; interrupted backups and restores clean up their leftover files.\n- **Print:** white ink works on long custom sheets, see-through decals keep their white, imported SVGs keep blend modes and hidden layers, and each font is in the print file once.\n- **Clearer errors:** a damaged font says which font it is.\n- **Faster:** auto-arrange with 300 decals went from 3.5 s to 0.03 s, filling a page is about 5× faster, and heavy image work runs in the background without freezing the editor. Snapshots are kept at least 10 minutes apart.\n\n## Updating and installing\n\nYour saved sheets and decals remain in **Documents/SlotForge Decals**, outside the application. Sheets from 0.4.0 open in 0.3.0 and the other way round. Back up first through **Settings → Backups → Back up now**.\n\n| Computer | Installer | Portable |\n| --- | --- | --- |\n| Windows x64 | Setup-x64.exe | Portable-x64.exe |\n| Intel Mac | mac-x64.dmg | mac-x64.zip |\n| Linux x64 | linux-amd64.deb | linux-x86_64.AppImage |\n| Linux ARM64 | linux-arm64.deb | linux-arm64.AppImage |\n\nThe Windows installer installs for your user account only, lets you choose the folder and never deletes your workspace when uninstalling. Apple Silicon downloads are added after their separate build passes. Mac builds require macOS 15 or newer. Windows builds are unsigned; Smart App Control may block them. Mac builds are ad-hoc signed, not Apple-notarized. Updates are never installed automatically.\n\n## Verification and sources\n\nLocal verification passed **171 unit tests** and **41 desktop suites** in both themes, all with workspaces isolated from user data. On top of those: a coverage map (90.6% of code lines run by the tests), thousands of seeded random save and undo sequences, tests that kill the app mid-save, and an hour of random clicking (45,846 steps, storage intact).\n\nLicensed under **AGPL-3.0-or-later**; application source, corresponding Ghostscript and MuPDF sources, revision records and build instructions accompany the release. Bundled components retain their notices in THIRD-PARTY-NOTICES.txt.\n",
+      "tag": "v0.9.0",
+      "publishedAt": "2026-12-07T13:43:54Z",
+      "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/tag/v0.9.0",
+      "body": "# SlotForge Decals 0.9.0\n\nA calmer workbench: the sheet is easier to read, the car no longer covers it, and every control sits where you would look for it.\n\n## What's new\n\n- **Blue selection:** the decal you select is outlined in blue, and cut lines on the sheet are faint grey dashes, so one decal stands out among many.\n- **Fit check docked:** the car preview sits at the foot of the right panel instead of floating over the sheet.\n- **Car page, one row per decal:** copies of a decal are one row with ×4; open it to place each copy.\n- **Snap and Guides by the zoom:** they moved from the tool rail to the bar under the sheet.\n- **The library scrolls:** the editor's Library panel loads more decals as you scroll, instead of paging with ← →.\n- **One Colour section:** the Look tab shows a decal's colours, then its opacity, under one heading.\n- **Quieter colour:** red is kept for the brand and the main button; active tools, tabs and steps are grey, and Delete turns red only when you point at it.\n- **Clearer next step:** \"Next: test print\" on Print & share is the main button.\n- **Calmer headings:** panel headings are small plain capitals; the bold title type is kept for page titles and the sheet name.\n- **One Help:** the Help button left the panel tabs; use the ? in the top bar or press **F1**.\n\n## Updating and installing\n\nYour saved sheets and decals remain in **Documents/SlotForge Decals**, outside the application. Sheets from 0.9.0 open in 0.8.0 unchanged. Back up first through **Settings → Backups → Back up now**.\n\n| Computer | Installer | Portable |\n| --- | --- | --- |\n| Windows x64 | Setup-x64.exe | Portable-x64.exe |\n| Intel Mac | mac-x64.dmg | mac-x64.zip |\n| Apple Silicon Mac (M1 or newer) | mac-arm64.dmg — drag Decals to Applications; ZIP also available |\n| Linux x64 | linux-amd64.deb | linux-x86_64.AppImage |\n| Linux ARM64 | linux-arm64.deb | linux-arm64.AppImage |\n\nThe Windows installer installs for your user account only, lets you choose the folder and never deletes your workspace when uninstalling. Apple Silicon downloads are added after their separate build passes. Mac builds require macOS 15 or newer. Windows builds are unsigned; Smart App Control may block them. Mac builds are ad-hoc signed, not Apple-notarized. Updates are never installed automatically.\n\n## Verification and sources\n\nLocal verification passed **200 unit tests** and **51 desktop suites**, all with workspaces isolated from user data, and the TypeScript checks pass in all four projects.\n\nLicensed under **AGPL-3.0-or-later**; application source, corresponding Ghostscript and MuPDF sources, revision records and build instructions accompany the release. Bundled components retain their notices in THIRD-PARTY-NOTICES.txt.\n",
       "assets": [
         {
           "name": "BUILDING.md",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/BUILDING.md",
-          "size": 9086
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/BUILDING.md",
+          "size": 15939
         },
         {
           "name": "ghostscript-10.08.0.tar.xz",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/ghostscript-10.08.0.tar.xz",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/ghostscript-10.08.0.tar.xz",
           "size": 69197208
         },
         {
           "name": "mupdf-1.28.1-complete-source.tar.gz",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/mupdf-1.28.1-complete-source.tar.gz",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/mupdf-1.28.1-complete-source.tar.gz",
           "size": 95482114
         },
         {
           "name": "MUPDF-SOURCE-REVISIONS.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/MUPDF-SOURCE-REVISIONS.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/MUPDF-SOURCE-REVISIONS.txt",
           "size": 1374
         },
         {
           "name": "SHA256SUMS-linux-arm64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/SHA256SUMS-linux-arm64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SHA256SUMS-linux-arm64.txt",
           "size": 213
         },
         {
           "name": "SHA256SUMS-linux-x64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/SHA256SUMS-linux-x64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SHA256SUMS-linux-x64.txt",
           "size": 214
         },
         {
+          "name": "SHA256SUMS-mac-arm64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SHA256SUMS-mac-arm64.txt",
+          "size": 204
+        },
+        {
           "name": "SHA256SUMS-mac-x64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/SHA256SUMS-mac-x64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SHA256SUMS-mac-x64.txt",
           "size": 200
         },
         {
           "name": "SHA256SUMS-sources.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/SHA256SUMS-sources.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SHA256SUMS-sources.txt",
           "size": 462
         },
         {
           "name": "SHA256SUMS-windows-x64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/SHA256SUMS-windows-x64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SHA256SUMS-windows-x64.txt",
           "size": 207
         },
         {
-          "name": "SlotForgeDecals-0.4.0-linux-amd64.deb",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/SlotForgeDecals-0.4.0-linux-amd64.deb",
-          "size": 126009200
+          "name": "SlotForgeDecals-0.9.0-linux-amd64.deb",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SlotForgeDecals-0.9.0-linux-amd64.deb",
+          "size": 126014492
         },
         {
-          "name": "SlotForgeDecals-0.4.0-linux-arm64.AppImage",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/SlotForgeDecals-0.4.0-linux-arm64.AppImage",
-          "size": 154012716
+          "name": "SlotForgeDecals-0.9.0-linux-arm64.AppImage",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SlotForgeDecals-0.9.0-linux-arm64.AppImage",
+          "size": 154074260
         },
         {
-          "name": "SlotForgeDecals-0.4.0-linux-arm64.deb",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/SlotForgeDecals-0.4.0-linux-arm64.deb",
-          "size": 120615392
+          "name": "SlotForgeDecals-0.9.0-linux-arm64.deb",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SlotForgeDecals-0.9.0-linux-arm64.deb",
+          "size": 120656160
         },
         {
-          "name": "SlotForgeDecals-0.4.0-linux-x86_64.AppImage",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/SlotForgeDecals-0.4.0-linux-x86_64.AppImage",
-          "size": 152854563
+          "name": "SlotForgeDecals-0.9.0-linux-x86_64.AppImage",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SlotForgeDecals-0.9.0-linux-x86_64.AppImage",
+          "size": 152916186
         },
         {
-          "name": "SlotForgeDecals-0.4.0-mac-x64.dmg",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/SlotForgeDecals-0.4.0-mac-x64.dmg",
-          "size": 153694030
+          "name": "SlotForgeDecals-0.9.0-mac-arm64.dmg",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SlotForgeDecals-0.9.0-mac-arm64.dmg",
+          "size": 147371925
         },
         {
-          "name": "SlotForgeDecals-0.4.0-mac-x64.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/SlotForgeDecals-0.4.0-mac-x64.zip",
-          "size": 149483580
+          "name": "SlotForgeDecals-0.9.0-mac-arm64.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SlotForgeDecals-0.9.0-mac-arm64.zip",
+          "size": 143218961
         },
         {
-          "name": "SlotForgeDecals-0.4.0-Portable-x64.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/SlotForgeDecals-0.4.0-Portable-x64.exe",
-          "size": 134304436
+          "name": "SlotForgeDecals-0.9.0-mac-x64.dmg",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SlotForgeDecals-0.9.0-mac-x64.dmg",
+          "size": 153724617
         },
         {
-          "name": "SlotForgeDecals-0.4.0-Setup-x64.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/SlotForgeDecals-0.4.0-Setup-x64.exe",
-          "size": 145612388
+          "name": "SlotForgeDecals-0.9.0-mac-x64.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SlotForgeDecals-0.9.0-mac-x64.zip",
+          "size": 149541739
+        },
+        {
+          "name": "SlotForgeDecals-0.9.0-Portable-x64.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SlotForgeDecals-0.9.0-Portable-x64.exe",
+          "size": 134350927
+        },
+        {
+          "name": "SlotForgeDecals-0.9.0-Setup-x64.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SlotForgeDecals-0.9.0-Setup-x64.exe",
+          "size": 145660711
         },
         {
           "name": "SlotForgeDecals-source.tar.gz",
-          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.4.0/SlotForgeDecals-source.tar.gz",
-          "size": 40180305
+          "url": "https://github.com/theDutchmanJames/SlotForgeDecals/releases/download/v0.9.0/SlotForgeDecals-source.tar.gz",
+          "size": 46272231
         }
       ]
     },
     "Foundry": {
-      "tag": "v1.12.0",
-      "publishedAt": "2026-11-29T14:58:28Z",
-      "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/tag/v1.12.0",
-      "body": "A second turnout the cars switch themselves: one blade that rocks over.\n\n## What's new\n\n- **Rocker turnout:** a new insert with one moving part, the blade. Each car pushes the blade's heel as it passes and the next car takes the other way. No motor, no wiring, no springs.\n\n## Details\n\n**Rocker turnout.** Under **Road → Insert**, choose **Rocker**. Behind its pivot the blade carries on as a **heel**, the nose of the island between the two slots, under the road's fixed roof. In each position one face of the heel is flush with the wall of its slot; the other stands into the slot the blade sends the next car into, 0.9 mm at its tip, along the blade's own small swing angle. The car's guide pushes that face back as it passes, the blade rocks over, and the heel stands into the other slot for the next car.\n\nWhat holds the blade is printed with it: a thin **finger** reaches on from the heel into a pocket between the slots, and a nub at its tip rests on one side of a low ridge in the pocket floor. Changing over, the nub rides over the ridge and the finger bends up a little; at rest it is straight, so it does not tire. The finger prints as a short bridge from the heel to its nub, without support; PETG suits it better than PLA.\n\n**Blade position** is the way the first car goes, and it works for cars that enter where the turnout splits. The road is the same as for every insert, so you can print this insert and swap it in. It sits beside the **Alternating** insert of 1.11.0, which does the same with a shuttle and two trips; try both. The kit's notes give the depth and thickness of guide it works with, and how to try the heel by hand before a car runs.\n\nThe [user guide](https://github.com/theDutchmanJames/SlotForgeFoundry/blob/v1.12.0/docs/GUIDE.md) explains every setting.\n\n## Not yet printed\n\nThe Rocker insert has been checked in software only: every part is one piece and clear of the others, the heel stands into the right slot and the toe leaves it clear in both positions, and the nub rides over the ridge halfway through the swing. How firmly it holds, and how easily a car rocks it over, depends on the ridge, the material and the car's guide. Print the insert and try the heel by hand, then with a slow car, before a race.\n\n## Verification\n\n1428 unit tests passed on Windows, among them the Rocker insert on left- and right-hand turnouts in both positions. The browser tests passed in the shipped app with networking disabled.\n\nGitHub Actions builds and tests the macOS and Linux downloads on each system after this release is published.\n\n## Install\n\n| System | Installer | Portable app |\n| --- | --- | --- |\n| Windows | `SlotForgeFoundry-1.12.0-Setup-x64.exe` | `SlotForgeFoundry-1.12.0-Portable-x64.exe` |\n| macOS (Intel and Apple Silicon) | `SlotForgeFoundry-1.12.0-mac-universal.dmg` | `SlotForgeFoundry-1.12.0-mac-universal.zip` |\n| Linux (x64) | `SlotForgeFoundry-1.12.0-linux-amd64.deb` | `SlotForgeFoundry-1.12.0-linux-x86_64.AppImage` |\n| Linux (ARM) | `SlotForgeFoundry-1.12.0-linux-arm64.deb` | `SlotForgeFoundry-1.12.0-linux-arm64.AppImage` |\n| Any browser | `SlotForge-Foundry-1.12.0.zip`: extract it and open **SlotForge Foundry.html** | |\n\nFoundry is not code-signed. On Windows, choose **More info → Run anyway**. On macOS, use **System Settings → Privacy & Security → Open Anyway** the first time. On Linux, mark the AppImage as executable (`chmod +x`). The SHA256SUMS files list each download's checksum.\n\nYour Library, layouts, buildings and settings carry over from earlier versions.\n",
+      "tag": "v1.16.0",
+      "publishedAt": "2026-12-07T15:59:33Z",
+      "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/tag/v1.16.0",
+      "body": "A cleaner look, sketching right on the part, and a Fusion-style Shell.\n\n## What's new\n\n- **New look:** one type scale, spacing and corner sizes across every page; a top bar that stays on one line, clearer buttons and focus, your packs first on Home, named actions on Library cards.\n- **Sketch on the part:** STL Edit sketches in the 3D view itself, with the camera looking straight at the face.\n- **Drag arrows:** extrude, cut, move and tilt a face by dragging an arrow; drag through the face to switch between join and cut.\n- **Shell:** hollow a part like in CAD, with several open faces or fully closed, walls inside, outside or half each way.\n- **Part colours:** guard rails and barriers each get their own colour in Settings.\n- **Fixes:** going from Buildings straight to Library no longer leaves the Buildings page showing; building textures show in their own colours.\n\n## Details\n\n**Redesign.** The critique and the design system behind it are in `docs/REDESIGN-PREVIEW.md`. All six themes keep the\nSlotForge look: graphite, red as the only accent.\n\n**Shell.** Shift-click faces to open them; choose Closed for a sealed hollow. A thickness arrow sets the wall.\n\n## Verification\n\n- 1471 unit tests and 73 browser checks pass, including sketching in place, the extrude arrow and a two-opening shell\n  exported as STL.\n",
       "assets": [
         {
           "name": "SHA256SUMS-linux-arm64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.12.0/SHA256SUMS-linux-arm64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.16.0/SHA256SUMS-linux-arm64.txt",
           "size": 217
         },
         {
           "name": "SHA256SUMS-linux-x64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.12.0/SHA256SUMS-linux-x64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.16.0/SHA256SUMS-linux-x64.txt",
           "size": 218
         },
         {
           "name": "SHA256SUMS-mac-universal.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.12.0/SHA256SUMS-mac-universal.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.16.0/SHA256SUMS-mac-universal.txt",
           "size": 216
         },
         {
           "name": "SHA256SUMS-win-x64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.12.0/SHA256SUMS-win-x64.txt",
-          "size": 306
+          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.16.0/SHA256SUMS-win-x64.txt",
+          "size": 211
         },
         {
-          "name": "SlotForge-Foundry-1.12.0.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.12.0/SlotForge-Foundry-1.12.0.zip",
-          "size": 3152389
+          "name": "SlotForge-Foundry-1.16.0.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.16.0/SlotForge-Foundry-1.16.0.zip",
+          "size": 3195422
         },
         {
-          "name": "SlotForgeFoundry-1.12.0-linux-amd64.deb",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.12.0/SlotForgeFoundry-1.12.0-linux-amd64.deb",
-          "size": 103302396
+          "name": "SlotForgeFoundry-1.16.0-linux-amd64.deb",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.16.0/SlotForgeFoundry-1.16.0-linux-amd64.deb",
+          "size": 103376836
         },
         {
-          "name": "SlotForgeFoundry-1.12.0-linux-arm64.AppImage",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.12.0/SlotForgeFoundry-1.12.0-linux-arm64.AppImage",
-          "size": 129701318
+          "name": "SlotForgeFoundry-1.16.0-linux-arm64.AppImage",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.16.0/SlotForgeFoundry-1.16.0-linux-arm64.AppImage",
+          "size": 129742519
         },
         {
-          "name": "SlotForgeFoundry-1.12.0-linux-arm64.deb",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.12.0/SlotForgeFoundry-1.12.0-linux-arm64.deb",
-          "size": 98207896
+          "name": "SlotForgeFoundry-1.16.0-linux-arm64.deb",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.16.0/SlotForgeFoundry-1.16.0-linux-arm64.deb",
+          "size": 98244320
         },
         {
-          "name": "SlotForgeFoundry-1.12.0-linux-x86_64.AppImage",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.12.0/SlotForgeFoundry-1.12.0-linux-x86_64.AppImage",
-          "size": 128490354
+          "name": "SlotForgeFoundry-1.16.0-linux-x86_64.AppImage",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.16.0/SlotForgeFoundry-1.16.0-linux-x86_64.AppImage",
+          "size": 128527444
         },
         {
-          "name": "SlotForgeFoundry-1.12.0-mac-universal.dmg",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.12.0/SlotForgeFoundry-1.12.0-mac-universal.dmg",
-          "size": 227369273
+          "name": "SlotForgeFoundry-1.16.0-mac-universal.dmg",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.16.0/SlotForgeFoundry-1.16.0-mac-universal.dmg",
+          "size": 227409151
         },
         {
-          "name": "SlotForgeFoundry-1.12.0-mac-universal.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.12.0/SlotForgeFoundry-1.12.0-mac-universal.zip",
-          "size": 220714899
+          "name": "SlotForgeFoundry-1.16.0-mac-universal.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.16.0/SlotForgeFoundry-1.16.0-mac-universal.zip",
+          "size": 220755008
         },
         {
-          "name": "SlotForgeFoundry-1.12.0-Portable-x64.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.12.0/SlotForgeFoundry-1.12.0-Portable-x64.exe",
-          "size": 112420207
+          "name": "SlotForgeFoundry-1.16.0-Portable-x64.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.16.0/SlotForgeFoundry-1.16.0-Portable-x64.exe",
+          "size": 112471890
         },
         {
-          "name": "SlotForgeFoundry-1.12.0-Setup-x64.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.12.0/SlotForgeFoundry-1.12.0-Setup-x64.exe",
-          "size": 123605776
+          "name": "SlotForgeFoundry-1.16.0-Setup-x64.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFoundry/releases/download/v1.16.0/SlotForgeFoundry-1.16.0-Setup-x64.exe",
+          "size": 123641578
         }
       ]
     },
     "Anvil": {
-      "tag": "v1.3.3",
-      "publishedAt": "2026-11-29T13:25:04Z",
-      "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/tag/v1.3.3",
-      "body": "A small update: change one size of the body on its own.\r\n\r\n## New\r\n\r\n- **Scale one way only:** **Scale** has a new mode, **One way only**, for the final say after scaling. Pick **Length**, **Width**, **Height** or **Wheelbase**, type the size you want, and only that size changes: the others stay as they are. Length, width and height scale the body that one way (height from the ground up). The wheelbase is stretched or shortened between the wheel arches, so the arches keep their shape and only move; the length changes by the same amount. With a chassis set up, **Match the chassis** fills in its wheelbase. Each change is a step you can change or remove later.\r\n\r\n## Good to know\r\n\r\nProjects that use one-way scaling are saved in a newer project format. Older versions of Anvil ask you to update instead of opening them at the wrong size.\r\n\r\n## Verification\r\n\r\n245 unit tests passed on Windows, none skipped. In the app, a body's wheelbase was set from 49.2 to 51 mm with its width and height unchanged, and its height alone was set to 27 mm with its length and width unchanged. The desktop app was started twice on a fresh data folder. The macOS and Linux downloads are built and tested by GitHub Actions after this release is published, on each operating system.\r\n\r\n## Install\r\n\r\n| System | Installer | Portable app |\r\n| --- | --- | --- |\r\n| Windows | `SlotForgeAnvil-1.3.3-Setup-x64.exe` | `SlotForgeAnvil-1.3.3-Portable-x64.exe` or `SlotForgeAnvil-1.3.3-Windows-x64.zip` |\r\n| macOS (Intel and Apple Silicon) | `SlotForgeAnvil-1.3.3-mac-universal.dmg` | `SlotForgeAnvil-1.3.3-mac-universal.zip` |\r\n| Linux (x64) | `SlotForgeAnvil-1.3.3-linux-amd64.deb` | `SlotForgeAnvil-1.3.3-linux-x86_64.AppImage` |\r\n| Linux (ARM) | `SlotForgeAnvil-1.3.3-linux-arm64.deb` | `SlotForgeAnvil-1.3.3-linux-arm64.AppImage` |\r\n\r\nAnvil is not code-signed. On Windows, choose **More info → Run anyway**. On macOS, use **System Settings → Privacy & Security → Open Anyway** the first time. On Linux, mark the AppImage as executable (`chmod +x`). The SHA256SUMS files list each download's checksum.\r\n\r\nYour projects, library and settings carry over. Anvil 1.0.1 and later tell you about this version themselves.\r\n",
+      "tag": "v1.4.0",
+      "publishedAt": "2026-12-01T08:22:40Z",
+      "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/tag/v1.4.0",
+      "body": "Anvil rebuilt in TypeScript, and a fix for Make solid.\r\n\r\n## Changed\r\n\r\n- **TypeScript:** all of Anvil's code (the app, the geometry, the desktop side and the tests) is now TypeScript in strict mode, like the other SlotForge apps. You will not see a difference: every tool, panel and menu looks and works as it did in 1.3.8. It makes Anvil easier to keep correct as it grows.\r\n\r\n## Fixed\r\n\r\n- **Make solid:** on a model that is already solid, or a single surface, the panel stopped with an error. It now says that no inner skin was found.\r\n\r\n## Verification\r\n\r\nThe type check reports no errors. 258 unit tests passed on Windows, none skipped, the same tests as 1.3.8. With the types taken out, every file was compared with the 1.3.8 code and matched it, and the built page matched 1.3.8's apart from a few unused names. In the browser, all 38 tools were opened on the same model in 1.3.8 and 1.4.0 and every panel was the same. The desktop app was started on a fresh data folder, from the project and as the packaged Windows app, and opened on Home. The macOS and Linux downloads are built and tested by GitHub Actions after this release is published, on each operating system.\r\n\r\n## Install\r\n\r\n| System | Installer | Portable app |\r\n| --- | --- | --- |\r\n| Windows | `SlotForgeAnvil-1.4.0-Setup-x64.exe` | `SlotForgeAnvil-1.4.0-Portable-x64.exe` or `SlotForgeAnvil-1.4.0-Windows-x64.zip` |\r\n| macOS (Intel and Apple Silicon) | `SlotForgeAnvil-1.4.0-mac-universal.dmg` | `SlotForgeAnvil-1.4.0-mac-universal.zip` |\r\n| Linux (x64) | `SlotForgeAnvil-1.4.0-linux-amd64.deb` | `SlotForgeAnvil-1.4.0-linux-x86_64.AppImage` |\r\n| Linux (ARM) | `SlotForgeAnvil-1.4.0-linux-arm64.deb` | `SlotForgeAnvil-1.4.0-linux-arm64.AppImage` |\r\n\r\nAnvil is not code-signed. On Windows, choose **More info → Run anyway**. On macOS, use **System Settings → Privacy & Security → Open Anyway** the first time. On Linux, mark the AppImage as executable (`chmod +x`). The SHA256SUMS files list each download's checksum.\r\n\r\nYour projects, library and settings carry over. Anvil 1.0.1 and later tell you about this version themselves.\r\n",
       "assets": [
         {
           "name": "SHA256SUMS-linux-arm64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.3.3/SHA256SUMS-linux-arm64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.4.0/SHA256SUMS-linux-arm64.txt",
           "size": 211
         },
         {
           "name": "SHA256SUMS-linux-x64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.3.3/SHA256SUMS-linux-x64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.4.0/SHA256SUMS-linux-x64.txt",
           "size": 212
         },
         {
           "name": "SHA256SUMS-mac-universal.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.3.3/SHA256SUMS-mac-universal.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.4.0/SHA256SUMS-mac-universal.txt",
           "size": 210
         },
         {
           "name": "SHA256SUMS-win-x64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.3.3/SHA256SUMS-win-x64.txt",
+          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.4.0/SHA256SUMS-win-x64.txt",
           "size": 308
         },
         {
-          "name": "SlotForgeAnvil-1.3.3-linux-amd64.deb",
-          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.3.3/SlotForgeAnvil-1.3.3-linux-amd64.deb",
-          "size": 102022728
+          "name": "SlotForgeAnvil-1.4.0-linux-amd64.deb",
+          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.4.0/SlotForgeAnvil-1.4.0-linux-amd64.deb",
+          "size": 102059140
         },
         {
-          "name": "SlotForgeAnvil-1.3.3-linux-arm64.AppImage",
-          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.3.3/SlotForgeAnvil-1.3.3-linux-arm64.AppImage",
-          "size": 128159788
+          "name": "SlotForgeAnvil-1.4.0-linux-arm64.AppImage",
+          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.4.0/SlotForgeAnvil-1.4.0-linux-arm64.AppImage",
+          "size": 128200821
         },
         {
-          "name": "SlotForgeAnvil-1.3.3-linux-arm64.deb",
-          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.3.3/SlotForgeAnvil-1.3.3-linux-arm64.deb",
-          "size": 96951904
+          "name": "SlotForgeAnvil-1.4.0-linux-arm64.deb",
+          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.4.0/SlotForgeAnvil-1.4.0-linux-arm64.deb",
+          "size": 96987144
         },
         {
-          "name": "SlotForgeAnvil-1.3.3-linux-x86_64.AppImage",
-          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.3.3/SlotForgeAnvil-1.3.3-linux-x86_64.AppImage",
-          "size": 126948764
+          "name": "SlotForgeAnvil-1.4.0-linux-x86_64.AppImage",
+          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.4.0/SlotForgeAnvil-1.4.0-linux-x86_64.AppImage",
+          "size": 126989794
         },
         {
-          "name": "SlotForgeAnvil-1.3.3-mac-universal.dmg",
-          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.3.3/SlotForgeAnvil-1.3.3-mac-universal.dmg",
-          "size": 225996591
+          "name": "SlotForgeAnvil-1.4.0-mac-universal.dmg",
+          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.4.0/SlotForgeAnvil-1.4.0-mac-universal.dmg",
+          "size": 226018682
         },
         {
-          "name": "SlotForgeAnvil-1.3.3-mac-universal.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.3.3/SlotForgeAnvil-1.3.3-mac-universal.zip",
-          "size": 219286967
+          "name": "SlotForgeAnvil-1.4.0-mac-universal.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.4.0/SlotForgeAnvil-1.4.0-mac-universal.zip",
+          "size": 219328046
         },
         {
-          "name": "SlotForgeAnvil-1.3.3-Portable-x64.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.3.3/SlotForgeAnvil-1.3.3-Portable-x64.exe",
-          "size": 111303858
+          "name": "SlotForgeAnvil-1.4.0-Portable-x64.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.4.0/SlotForgeAnvil-1.4.0-Portable-x64.exe",
+          "size": 111315736
         },
         {
-          "name": "SlotForgeAnvil-1.3.3-Setup-x64.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.3.3/SlotForgeAnvil-1.3.3-Setup-x64.exe",
-          "size": 122266723
+          "name": "SlotForgeAnvil-1.4.0-Setup-x64.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.4.0/SlotForgeAnvil-1.4.0-Setup-x64.exe",
+          "size": 122304008
         },
         {
-          "name": "SlotForgeAnvil-1.3.3-Windows-x64.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.3.3/SlotForgeAnvil-1.3.3-Windows-x64.zip",
-          "size": 154371589
+          "name": "SlotForgeAnvil-1.4.0-Windows-x64.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgeAnvil/releases/download/v1.4.0/SlotForgeAnvil-1.4.0-Windows-x64.zip",
+          "size": 154412726
         }
       ]
     },
     "Frame": {
-      "tag": "v0.7.5",
-      "publishedAt": "2026-11-29T13:53:03Z",
-      "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/tag/v0.7.5",
-      "body": "SlotForge Frame 0.7.5 brings the ideas of today's 3D-printed 1:24 chassis to Frame: a sliding front end, a guide plate, a floating body plate, room for other gear sets, lead casting moulds and a motor strap. Every size of every new part is yours to set, and every one is switched off until you ask for it.\n\n## New\n\n- **Ride height at the front and the rear:** move the axle's hole up or down in its mounts (Features › Front axle) or in the uprights (Pod › Axle uprights), from −5 to +5 mm. Up lowers that end of the chassis. At the rear the motor moves with the axle, so the gears still mesh. A new check covers the ground clearance at each axle.\n- **Sliding front end** (Features › Sliding front end): the front axle and the guide on a part of their own, on two slotted arms that lie in channels on the chassis. Loosen two screws and slide the front to change the wheelbase.\n  - You set the cut and its gap, the arms (place, length, width, thickness, root), the channels, the slots, the screw holes and their pitch.\n  - The panel shows the wheelbases it can be set to; the checks catch screws that miss their holes, a cut through the front axle mounts or the guide, and arms that reach the pod.\n  - Export writes the front and the chassis as two parts, each ending in a closed rail at the cut.\n- **Guide plate** (Features › Guide holder › A guide plate): the guide in a slotted plate of its own that lies on the chassis, held by one screw into a row of holes, so the guide lead changes without a reprint. Short, normal and long sizes come with one click.\n- **Floating body plate** (Features › Body plate): an H-shaped plate the body mounts on, resting on four posts on the chassis through holes larger than the screws, under washers, so the body floats. It can carry lead pockets, body posts and side brackets with pin holes. The plate and its washers export as files of their own.\n- **Room for other gear sets** (Pod › Axle uprights): spare rear axle holes; a slot along the car with a set of printed spacers for each place, for gear changes of any size; or a sidewinder motor that slides in slotted bulkheads. Add a place by hand or for a gear set from the library; the panel lists which gear sets fit each place.\n- **Lead casting moulds:** a magnet or ballast holder, or the body plate's pockets, can come with a mould for the weight, and the checks say what the casting weighs in lead. A printed mould melts long before lead does: use it with a low-melting alloy, for lead shot in epoxy, or as a pattern.\n- **Motor strap** (Pod › Motor seat): a strap of its own over the motor's top, screwed into blocks on the pod.\n\n## Verification\n\n- 227 unit tests and 44 browser checks pass, covering each new part at 1:32 and 1:24, in every fill style, with a separate pod and with the motor mount built in.\n- The desktop start-up test passes on the packaged Windows app. GitHub Actions builds the macOS and Linux downloads and runs the start-up test on each system before attaching them.\n\n## Install\n\n| System | Installer | Portable |\n| --- | --- | --- |\n| Windows 10/11 (x64) | `SlotForgeFrame-0.7.5-Setup-x64.exe` | `SlotForgeFrame-0.7.5-Portable-x64.exe` or `SlotForgeFrame-0.7.5-Windows-x64.zip` |\n| macOS (Apple silicon and Intel) | `SlotForgeFrame-0.7.5-mac-universal.dmg` | `SlotForgeFrame-0.7.5-mac-universal.zip` |\n| Linux x64 | `SlotForgeFrame-0.7.5-linux-amd64.deb` | `SlotForgeFrame-0.7.5-linux-x86_64.AppImage` |\n| Linux arm64 | `SlotForgeFrame-0.7.5-linux-arm64.deb` | `SlotForgeFrame-0.7.5-linux-arm64.AppImage` |\n\nThe macOS and Linux files are added to this release a few minutes after it is published. Each system has a `SHA256SUMS` file to check a download against.\n\nThe downloads are not code signed. Windows SmartScreen and macOS Gatekeeper may ask you to confirm before the app opens for the first time.\n",
+      "tag": "v0.15.0",
+      "publishedAt": "2026-12-07T13:23:54Z",
+      "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/tag/v0.15.0",
+      "body": "SlotForge Frame 0.15.0 is a new look for the editor and Home: the tools down the left, one bar above the drawing, and one place to start a new chassis. Every tool and setting is still there.\n\n## The editor\n\n- **One bar above the drawing.** Home, the design's name with one line on what it is, New, Open, Save, Undo and Redo, the check result, Export, Light and Dark, Help and Settings. The menu row and the row of tools under it are gone, so the drawing gets the room.\n- **The check result, once.** A chip in the top bar says **All checks pass**, or how many notes there are; click it to open **Final check**. It takes the place of the Final check button, the pill on the drawing and the reading in the status bar.\n- **The tools down the left.** **Guided** and **Free** at the top. In Free, the menus come in groups (Car; Chassis: Outline, Shape, Fill, Features; Drive; Extras: Body, Inserts, Wings; Output; Files). Click a menu to open its tools under it, each with what it is set to now. **Import STL** and **Library** are under **Files**.\n- **The guided setup in the same place.** The steps take the menus' place, with a progress bar and a tick for each finished step; a step with more than one tool lists them under it. Switching between Guided and Free no longer moves the drawing or the panel.\n- **The parts list** (Chassis and Pod) is at the foot of the left column, so the settings panel on the right scrolls once.\n- **Save** gets an orange dot when there are changes not saved to a file.\n- **Where you are** shows in ink. Red is for the main action (Export, Next) and for problems.\n\n## Home\n\n- **What's new** is one line at the top; ✕ puts it away until the next version.\n- **Continue** shows the design you had open once, with its wheelbase, width, clearance and guide lead.\n- **Start a new chassis**: pick the scale once (1/32, 1/24, 1/43, 1/64 HO), then **Guided setup** (marked for a first chassis), **Free**, **From a body** or **From the library**. From a body and From the library now start at the scale you picked.\n- **Your designs** lists the other designs. A design you have not named is called after what it is, such as *1/32 Inline · Short can*, in italics.\n- The printer and what the library holds are at the foot of Home.\n\nPeter's 1:43 one piece is still under **New › 1/43 one piece** in the editor's top bar, and in the Library.\n\n## Verification\n\n- 279 unit tests and 52 browser checks pass, and the type check reports no errors. The browser checks click through the new layout: the left column's menus and tools, the guided steps, the check chip, Home's scale pick and ways to start, and the design list.\n- The desktop start-up test passes on the packaged Windows app. GitHub Actions builds the macOS and Linux downloads and runs the start-up test on each system before attaching them.\n\n## Install\n\n| System | Installer | Portable |\n| --- | --- | --- |\n| Windows 10/11 (x64) | `SlotForgeFrame-0.15.0-Setup-x64.exe` | `SlotForgeFrame-0.15.0-Portable-x64.exe` or `SlotForgeFrame-0.15.0-Windows-x64.zip` |\n| macOS (Apple silicon and Intel) | `SlotForgeFrame-0.15.0-mac-universal.dmg` | `SlotForgeFrame-0.15.0-mac-universal.zip` |\n| Linux x64 | `SlotForgeFrame-0.15.0-linux-amd64.deb` | `SlotForgeFrame-0.15.0-linux-x86_64.AppImage` |\n| Linux arm64 | `SlotForgeFrame-0.15.0-linux-arm64.deb` | `SlotForgeFrame-0.15.0-linux-arm64.AppImage` |\n\nThe macOS and Linux files are added to this release a few minutes after it is published. Each system has a `SHA256SUMS` file to check a download against.\n\nThe downloads are not code signed. Windows SmartScreen and macOS Gatekeeper may ask you to confirm before the app opens for the first time.\n",
       "assets": [
         {
           "name": "SHA256SUMS-linux-arm64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.7.5/SHA256SUMS-linux-arm64.txt",
-          "size": 211
+          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.15.0/SHA256SUMS-linux-arm64.txt",
+          "size": 213
         },
         {
           "name": "SHA256SUMS-linux-x64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.7.5/SHA256SUMS-linux-x64.txt",
-          "size": 212
+          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.15.0/SHA256SUMS-linux-x64.txt",
+          "size": 214
         },
         {
           "name": "SHA256SUMS-mac-universal.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.7.5/SHA256SUMS-mac-universal.txt",
-          "size": 210
+          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.15.0/SHA256SUMS-mac-universal.txt",
+          "size": 212
         },
         {
           "name": "SHA256SUMS-win-x64.txt",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.7.5/SHA256SUMS-win-x64.txt",
-          "size": 308
+          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.15.0/SHA256SUMS-win-x64.txt",
+          "size": 311
         },
         {
-          "name": "SlotForgeFrame-0.7.5-linux-amd64.deb",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.7.5/SlotForgeFrame-0.7.5-linux-amd64.deb",
-          "size": 102009984
+          "name": "SlotForgeFrame-0.15.0-linux-amd64.deb",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.15.0/SlotForgeFrame-0.15.0-linux-amd64.deb",
+          "size": 102012596
         },
         {
-          "name": "SlotForgeFrame-0.7.5-linux-arm64.AppImage",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.7.5/SlotForgeFrame-0.7.5-linux-arm64.AppImage",
-          "size": 128147582
+          "name": "SlotForgeFrame-0.15.0-linux-arm64.AppImage",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.15.0/SlotForgeFrame-0.15.0-linux-arm64.AppImage",
+          "size": 128245826
         },
         {
-          "name": "SlotForgeFrame-0.7.5-linux-arm64.deb",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.7.5/SlotForgeFrame-0.7.5-linux-arm64.deb",
-          "size": 96942284
+          "name": "SlotForgeFrame-0.15.0-linux-arm64.deb",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.15.0/SlotForgeFrame-0.15.0-linux-arm64.deb",
+          "size": 97018660
         },
         {
-          "name": "SlotForgeFrame-0.7.5-linux-x86_64.AppImage",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.7.5/SlotForgeFrame-0.7.5-linux-x86_64.AppImage",
-          "size": 126936582
+          "name": "SlotForgeFrame-0.15.0-linux-x86_64.AppImage",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.15.0/SlotForgeFrame-0.15.0-linux-x86_64.AppImage",
+          "size": 127034828
         },
         {
-          "name": "SlotForgeFrame-0.7.5-mac-universal.dmg",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.7.5/SlotForgeFrame-0.7.5-mac-universal.dmg",
-          "size": 225900615
+          "name": "SlotForgeFrame-0.15.0-mac-universal.dmg",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.15.0/SlotForgeFrame-0.15.0-mac-universal.dmg",
+          "size": 225992645
         },
         {
-          "name": "SlotForgeFrame-0.7.5-mac-universal.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.7.5/SlotForgeFrame-0.7.5-mac-universal.zip",
-          "size": 219227664
+          "name": "SlotForgeFrame-0.15.0-mac-universal.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.15.0/SlotForgeFrame-0.15.0-mac-universal.zip",
+          "size": 219316758
         },
         {
-          "name": "SlotForgeFrame-0.7.5-Portable-x64.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.7.5/SlotForgeFrame-0.7.5-Portable-x64.exe",
-          "size": 111279251
+          "name": "SlotForgeFrame-0.15.0-Portable-x64.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.15.0/SlotForgeFrame-0.15.0-Portable-x64.exe",
+          "size": 111338199
         },
         {
-          "name": "SlotForgeFrame-0.7.5-Setup-x64.exe",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.7.5/SlotForgeFrame-0.7.5-Setup-x64.exe",
-          "size": 122253587
+          "name": "SlotForgeFrame-0.15.0-Setup-x64.exe",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.15.0/SlotForgeFrame-0.15.0-Setup-x64.exe",
+          "size": 122323321
         },
         {
-          "name": "SlotForgeFrame-0.7.5-Windows-x64.zip",
-          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.7.5/SlotForgeFrame-0.7.5-Windows-x64.zip",
-          "size": 154374396
+          "name": "SlotForgeFrame-0.15.0-Windows-x64.zip",
+          "url": "https://github.com/theDutchmanJames/SlotForgeFrame/releases/download/v0.15.0/SlotForgeFrame-0.15.0-Windows-x64.zip",
+          "size": 154463060
         }
       ]
     }
