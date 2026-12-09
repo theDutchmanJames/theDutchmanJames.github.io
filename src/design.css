@@ -564,3 +564,15 @@ dialog::backdrop{background:rgb(15 18 22 / .8);backdrop-filter:blur(4px)}
 /* Homepage: the Lightning T in front of "More", cropped to its drawing, 0.6em tall and centred on the capitals (0.71em), so it reads lighter than the letters. */
 .hero-title{max-width:none}
 .hero-mark{display:inline-block;width:auto;height:.6em;margin:0 .14em 0 0;vertical-align:.055em;color:#f5f5f5;filter:drop-shadow(0 4px 12px rgb(0 0 0 / .35))}
+
+/* Timing hardware (Arduino Mega) */
+.hw-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hw-list li{display:flex;gap:14px;padding:20px 22px;border-radius:var(--r-xl);background:var(--surface);border:1px solid var(--line)}
+.hw-list svg{flex:none;margin-top:2px;color:#f06b6f}
+.hw-list h3{font-weight:700;font-size:1.0625rem}
+.hw-list p{margin-top:4px;color:var(--ink-2);font-size:.9375rem}
+.hw-figure{margin:40px 0 0}
+.hw-figure img{display:block;width:100%;height:auto;border-radius:var(--r-xl);border:1px solid var(--line-strong);background:#171b20}
+.hw-figure figcaption{margin-top:12px;font-size:.875rem;color:var(--ink-3)}
+@media (max-width:1000px){.hw-list{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.hw-list{grid-template-columns:1fr;gap:10px}.hw-list li{padding:14px 16px}}
