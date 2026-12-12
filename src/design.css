@@ -630,7 +630,11 @@ dialog::backdrop{background:rgb(15 18 22 / .8);backdrop-filter:blur(4px)}
 .mw-buy td:first-child{white-space:nowrap;width:1%;font-weight:700}
 .mw-buy small{display:block;margin-top:2px;color:var(--ink-2)}
 .mw-app .steps{margin-top:4px}
+.mw-step-wide{grid-column:1/-1}
+.mw-wide-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.mw-alts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media (max-width:1100px){.mw-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.mw-alts{grid-template-columns:1fr}}
 @media (max-width:760px){.mw-steps{grid-template-columns:1fr}.mw-tables{grid-template-columns:1fr}.mw-toolbar{justify-content:stretch}.mw-toolbar .btn{flex:1}.mw-frame{max-height:70vh}}
 
 :root[data-theme=light] .mw-frame{background:#fafaf9}

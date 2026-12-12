@@ -104,24 +104,27 @@
   };
   return {v, groups, relA, relB, relays, pairs, usb, adapters, perGroup, lights: !!(parts.startLight || parts.flags)};
  }
- function shoppingList(lanes, parts) {
+ function shoppingList(lanes, parts, alt = {}) {
   const P = plan(lanes, parts), g = P.groups, rows = [];
   const add = (qty, what, note = '') => qty && rows.push({qty, what, note});
   add(1, 'Arduino Mega 2560 and a USB A-to-B cable', 'Runs the SlotForge Mega sketch, from SlotForge Timing.');
-  add(P.pairs, 'IR break-beam pair (emitter and receiver)', parts.sectors ? 'Three per lane: start/finish and the end of sectors 1 and 2.' : 'One per lane, at the start/finish line.');
+  add(P.pairs, 'IR break-beam pair (emitter and receiver)', (parts.sectors ? 'Three per lane: start/finish and the end of sectors 1 and 2.' : 'One per lane, at the start/finish line.') + (alt.slot ? ' Mounted across the slot, under the track: no bridge.' : ' Emitter in a bridge above, receiver in the track.'));
   add(P.pairs, '4.7 kΩ resistor', 'A pull-up on every receiver, white to red: no false laps.');
   if (parts.laneCalls) add(lanes, 'Momentary push button, 1 NO', 'The lane call at each driver station.');
   if (parts.central) add(1, 'Latching mushroom button, red, 1 NO + 1 NC', g === 2 ? 'The central call, with a second NC block for group 2.' : 'The central call: the race director’s stop.');
   if (parts.yellow) add(1, 'Latching mushroom button, yellow, 1 NO', 'The yellow flag button.');
   add(P.relays * g, '5 V relay module, 10 A contacts', [P.relA ? 'Relay A cuts the track' : '', P.relB ? 'Relay B picks full or reduced voltage' : ''].filter(Boolean).join('; ') + (g === 2 ? ', in each group.' : '.'));
-  if (parts.yellow) add(g, 'Adjustable buck converter, 20 A class', 'Sets the yellow flag voltage.');
+  const buckSize = lanes <= 4 ? 'An 8 A class buck (XL4016) is enough on up to 4 lanes.' : '20 A class: under the yellow flag every car runs through it.';
+  if (parts.yellow) add(g, alt.dial ? 'Buck converter with an external potentiometer on wires, and a knob' : 'Adjustable buck converter', alt.dial ? `Sets the yellow flag speed with one turn of a dial on the control desk. ${buckSize}` : `Sets the yellow flag voltage. ${buckSize}`);
   add(g, 'Lab supply, 0–30 V, 10 A, with a fuse', g === 2 ? 'One per group of eight lanes.' : 'Your track power.');
+  const mods = alt.mosfet ? (parts.startLight ? 2 : 0) + (parts.flags ? 1 : 0) : 0;
+  if (mods) add(mods, '4-channel MOSFET module (IRF540, 5–20 V)', `Such as Tinytronics 002039. ${[parts.startLight ? 'Two switch the start light' : '', parts.flags ? 'one the flag lights' : ''].filter(Boolean).join(', ').replace(/^o/, 'O')}.`);
   if (parts.startLight) {
-   add(1, 'ULN2803A driver board, 8 channels', 'Switches the start light lamps.');
+   if (!alt.mosfet) add(1, 'ULN2803A driver board, 8 channels', 'Switches the start light lamps.');
    add(10, 'Pre-wired 12 V LED, 5 mm', 'The bridge: 3 yellow, 2 green and 5 red.');
   }
   if (parts.flags) {
-   add(2, 'MOSFET switch module, D4184 type', 'One for the red flags, one for the yellow.');
+   if (!alt.mosfet) add(2, 'MOSFET switch module, D4184 type', 'One for the red flags, one for the yellow.');
    add('2–20 each', 'Pre-wired 12 V LED, 5 mm, red and yellow', 'The flag lights beside the track.');
    add(2, '2-core cable, 0.75 mm², the length of the track', 'One per flag colour.');
   }
@@ -140,7 +143,7 @@
  const W = 1300, MX0 = 676, MX1 = 776, MTOP = 70, RED_BUS = 602, BLUE_BUS = 616, FEED_X = 250, NEG_X = 264, RX0 = 800, RX1 = 1284;
  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
- function draw(lanes, parts, theme = 'dark') {
+ function draw(lanes, parts, theme = 'dark', alt = {}) {
   C = theme === 'light' ? LIGHT : DARK;
   const P = plan(lanes, parts), lay = layout(lanes, parts), pinOf = {};
   Object.entries(lay).forEach(([pin, p]) => { pinOf[p.role + (p.arg ? ':' + p.arg : '')] = pin; });
@@ -193,6 +196,10 @@
     text(B.x + 75, B.y + 86, 'NO = full voltage · NC = reduced', {size: 8.5, color: C.muted, anchor: 'middle'});
     const K = {x: 290, y: base + 140};
     box(K.x, K.y, 96, 52, `BUCK${gs}`, '');
+    if (alt.dial) {
+     s.push(`<circle cx="${K.x + 48}" cy="${K.y + 12}" r="6.5" fill="${C.well}" stroke="${C.v12}" stroke-width="1.6"/><path d="M${K.x + 48} ${K.y + 12}l3.5 -4" stroke="${C.v12}" stroke-width="1.6" stroke-linecap="round"/>`);
+     text(K.x + 48, K.y - 5, 'dial: the yellow flag speed', {size: 8, color: C.v12, anchor: 'middle', weight: 600});
+    }
     term(K.x, K.y + 14, 'IN+'); term(K.x, K.y + 40, 'IN−'); term(K.x + 96, K.y + 14, 'OUT+', 'right'); term(K.x + 96, K.y + 40, 'OUT−', 'right');
     // full voltage into Relay B NO and the buck's IN+: from Relay A NO, or straight from the fuse
     const srcPts = P.relA ? [[A.x - 4, A.y + 36], [404, A.y + 36]] : [[310, base + 58], [404, base + 58]];
@@ -301,7 +308,7 @@
    path([[RED_BUS, redTop], [RED_BUS, lastRed]], C.red5, 2);
    path([[BLUE_BUS, blueTop], [BLUE_BUS, lastBlue]], C.gnd, 2);
    text(40, bottom + 6, '⚠ Fit a 4.7 kΩ pull-up on every receiver (white → red)', {size: 9, color: C.red5, weight: 600});
-   text(330, bottom + 6, 'E = IR emitter, above the track, facing down · ◉ = IR receiver in the track, facing up', {size: 8.5, color: C.dim});
+   text(330, bottom + 6, alt.slot ? 'E + ◉ = IR pair across the slot, under the track: the guide blade breaks the beam' : 'E = IR emitter, above the track, facing down · ◉ = IR receiver in the track, facing up', {size: 8.5, color: C.dim});
    top.push(`<rect x="22" y="${panelTop}" width="${640 - 22}" height="${bottom + 16 - panelTop}" rx="12" fill="${C.panel}" stroke="${C.line}"/>`);
    y0 = bottom + 34;
   }
@@ -358,19 +365,66 @@
   } else ry = MTOP + 80;
   // 12 V adapter for the lights
   const V12 = 1262, N12 = 1272;
-  let v12Bottom = 0;
+  let v12Low = 0, n12Low = 0;
+  // a 4-channel MOSFET module (guide section B): S1–S4 from Mega pins, GND, POWER + / − from the 12 V adapter, the channels' − screws to the lamps
+  const mosfet = (x, y, n, roles) => {
+   box(x, y, 170, 116, '', '');
+   text(x + 85, y + 17, `MOSFET MODULE${n ? ' ' + n : ''}`, {size: 13, color: C.text, anchor: 'middle', weight: 700, font: FONT, italic: true});
+   text(x + 85, y + 112, '4 ch · IRF540 · 5–20 V', {size: 8, color: C.muted, anchor: 'middle'});
+   const sy = [0, 1, 2, 3].map(i => y + 34 + i * 14), oy = [0, 1, 2, 3].map(i => y + 62 + i * 10), g = y + 92;
+   roles.forEach((r, i) => {
+    term(x, sy[i], `S${i + 1}${r ? '' : ' spare'}`);
+    if (r) { path([[MX1, sy[i]], [x - 4, sy[i]]], C.sig, 1.6); pinR(pinOf[r], sy[i]); }
+   });
+   term(x, g, 'GND (every −)');
+   term(x + 170, y + 30, 'POWER +', 'right'); term(x + 170, y + 44, 'POWER −', 'right');
+   // POWER + / − go to two short buses beside the module, which meet the 12 V adapter's lines where no lamps are (power12)
+   path([[x + 174, y + 30], [1038, y + 30]], C.v12, 2); dot(1038, y + 30, C.v12);
+   path([[x + 174, y + 44], [1046, y + 44]], C.gnd, 2); dot(1046, y + 44, C.gnd);
+   oy.forEach((o, i) => term(x + 170, o, `${i + 1} −${roles[i] ? '' : ' spare'}`, 'right'));
+   return {g, oy, pp: y + 30, pm: y + 44};
+  };
+  const power12 = (mods, joinY) => {
+   path([[1038, Math.min(joinY, ...mods.map(m => m.pp))], [1038, Math.max(joinY, ...mods.map(m => m.pp))]], C.v12, 2);
+   path([[1046, Math.min(joinY + 5, ...mods.map(m => m.pm))], [1046, Math.max(joinY + 5, ...mods.map(m => m.pm))]], C.gnd, 2);
+   path([[1038, joinY], [V12, joinY]], C.v12, 2); dot(V12, joinY, C.v12); v12Low = Math.max(v12Low, joinY);
+   path([[1046, joinY + 5], [N12, joinY + 5]], C.gnd, 2); dot(N12, joinY + 5, C.gnd); n12Low = Math.max(n12Low, joinY + 5);
+  };
   if (P.lights) {
    box(1110, MTOP + 76, 140, 50, '12 V ADAPTER', 'lights only · 2 A');
    term(1250, MTOP + 92, '+', 'right'); term(1250, MTOP + 108, '−', 'right');
    path([[1254, MTOP + 92], [V12, MTOP + 92]], C.v12, 2.4); path([[1254, MTOP + 108], [N12, MTOP + 108]], C.gnd, 2);
    ry = Math.max(ry, MTOP + 150);
   }
-  if (parts.startLight) {
+  if (parts.startLight && alt.mosfet) {
+   const dy = ry + 8;
+   caps(RX0 + 26, dy - 2, 'Start light bridge', C.head, 9);
+   const m1 = mosfet(850, dy + 14, 1, ['greens', 'yellows', 'red:1', 'red:2']), m2 = mosfet(850, dy + 142, 2, ['red:3', 'red:4', 'red:5', null]);
+   path([[MX1, m1.g], [846, m1.g]], C.gnd, 1.8); pinR('GND', m1.g);
+   path([[836, m1.g], [836, m2.g], [846, m2.g]], C.gnd, 1.8); dot(836, m1.g, C.gnd);
+   power12([m1, m2], dy + 134);
+   const lx = 1060, lw = 214, lyTop = dy + 14;
+   s.push(`<rect x="${lx}" y="${lyTop}" width="${lw}" height="78" rx="8" fill="${C.well}" stroke="${C.boxLine}"/>`);
+   const cols = [0, 1, 2, 3, 4].map(i => lx + 26 + i * 41), r1 = lyTop + 26, r2 = lyTop + 54;
+   path([[cols[0] - 12, lyTop + 10], [V12, lyTop + 10]], C.v12, 2); dot(V12, lyTop + 10, C.v12); v12Low = Math.max(v12Low, lyTop + 10);
+   cols.forEach((cx, i) => {
+    path([[cx - 12, lyTop + 10], [cx - 12, r2], [cx - 7, r2]], C.v12, 1.4); path([[cx - 12, r1], [cx - 7, r1]], C.v12, 1.4);
+    lamp(cx, r1, i % 2 ? '#22c55e' : '#f5c542'); lamp(cx, r2, '#ef4444');
+    text(cx, lyTop + 74, `R${i + 1}`, {size: 7.5, color: C.dim, anchor: 'middle'});
+   });
+   [[m1.oy[0], [1, 3], 0], [m1.oy[1], [0, 2, 4], 0], [m1.oy[2], [0], 1], [m1.oy[3], [1], 1], [m2.oy[0], [2], 1], [m2.oy[1], [3], 1], [m2.oy[2], [4], 1]].forEach(([oy, cs, row]) => {
+    const tx = c => cols[c] + (row ? 4 : 11), far = Math.max(...cs.map(tx));
+    path([[1024, oy], [far, oy]], C.lamp, 1.4);
+    cs.forEach(c => { path([[tx(c), oy], [tx(c), row ? r2 + 7 : r1 + 2]], C.lamp, 1.4); dot(tx(c), oy, C.lamp); });
+   });
+   text(1020, dy + 272, 'every lamp + on +12 V · each channel switches its group’s −', {size: 8, color: C.muted, anchor: 'middle'});
+   ry = dy + 284;
+  } else if (parts.startLight) {
    const dy = ry + 8;
    caps(RX0 + 26, dy - 2, 'Start light bridge', C.head, 9);
    // GND line: the Mega's GND, the board's GND and the 12 V adapter's −
-   path([[MX1, dy + 12], [N12, dy + 12]], C.gnd, 2); pinR('GND', dy + 12); v12Bottom = Math.max(v12Bottom, dy + 12);
-   path([[V12, dy + 4], [1000, dy + 4], [1000, dy + 30]], C.v12, 2.4);
+   path([[MX1, dy + 12], [N12, dy + 12]], C.gnd, 2); pinR('GND', dy + 12); n12Low = Math.max(n12Low, dy + 12);
+   path([[V12, dy + 4], [1000, dy + 4], [1000, dy + 30]], C.v12, 2.4); v12Low = Math.max(v12Low, dy + 4);
    const bx = 850, by = dy + 30;
    box(bx, by, 170, 152, '', '');
    text(bx + 85, by + 26, 'DRIVER BOARD', {size: 16, color: C.text, anchor: 'middle', weight: 700, font: FONT, italic: true});
@@ -388,8 +442,7 @@
    const lx = 1060, lw = 214, lyTop = dy + 30;
    s.push(`<rect x="${lx}" y="${lyTop}" width="${lw}" height="78" rx="8" fill="${C.well}" stroke="${C.boxLine}"/>`);
    const cols = [0, 1, 2, 3, 4].map(i => lx + 26 + i * 41), r1 = lyTop + 26, r2 = lyTop + 54;
-   path([[V12, dy + 4], [V12, lyTop + 10]], C.v12, 2.4);
-   path([[cols[0] - 12, lyTop + 10], [V12, lyTop + 10]], C.v12, 2);
+   path([[cols[0] - 12, lyTop + 10], [V12, lyTop + 10]], C.v12, 2); v12Low = Math.max(v12Low, lyTop + 10);
    cols.forEach((cx, i) => {
     path([[cx - 12, lyTop + 10], [cx - 12, r2], [cx - 7, r2]], C.v12, 1.4); path([[cx - 12, r1], [cx - 7, r1]], C.v12, 1.4);
     lamp(cx, r1, i % 2 ? '#22c55e' : '#f5c542'); lamp(cx, r2, '#ef4444');
@@ -410,39 +463,47 @@
   if (parts.flags) {
    const fy = ry + 10;
    caps(RX0 + 26, fy - 2, 'Flag lights', C.head, 9);
-   const mods = [['RED FLAG', 'flagred', fy + 14, '#ef4444', 'Red flag lights'], ['YELLOW FLAG', 'flagyellow', fy + 98, '#f5c542', 'Yellow flag lights']];
-   const gy = fy + 78;
-   path([[MX1, gy], [836, gy]], C.gnd, 1.8); pinR('GND', gy);
-   path([[836, mods[0][2] + 44], [836, mods[1][2] + 44]], C.gnd, 1.8); dot(836, gy, C.gnd);
-   mods.forEach(([title, role, my, color, label]) => {
-    box(850, my, 150, 66, '', '', color);
-    text(925, my + 32, title, {size: 14, color: C.text, anchor: 'middle', weight: 700, font: FONT, italic: true});
-    text(925, my + 45, 'D4184 module', {size: 8.5, color: C.muted, anchor: 'middle'});
-    term(850, my + 14, 'TRIG'); term(850, my + 44, 'GND');
-    term(1000, my + 12, 'VIN+', 'right'); term(1000, my + 32, 'VIN−', 'right'); term(1000, my + 52, 'OUT−', 'right');
-    path([[MX1, my + 14], [846, my + 14]], C.sig, 1.8); pinR(pinOf[role], my + 14);
-    path([[836, my + 44], [846, my + 44]], C.gnd, 1.8); dot(836, my + 44, C.gnd);
-    path([[1004, my + 12], [V12, my + 12]], C.v12, 2); dot(V12, my + 12, C.v12);
-    path([[1004, my + 32], [N12, my + 32]], C.gnd, 2); dot(N12, my + 32, C.gnd);
-    // the flag cable: +12 V and this colour's −, every lamp taps it
-    const cy = my + 26, plus = my + 54, minus = my + 62;
-    caps(1040, my + 2, label + ' · up to 20', color === '#ef4444' ? C.redText : C.yelText, 8);
-    path([[V12, my + 12], [V12, plus]], C.v12, 2);
-    path([[1040, plus], [V12, plus]], C.v12, 2); dot(V12, plus, C.v12);
-    path([[1004, my + 52], [1020, my + 52], [1020, minus], [1250, minus]], C.lamp, 2);
-    [1070, 1120, 1170, 1220].forEach(x => {
-     lamp(x, cy, color);
+   const rows = [{title: 'RED FLAG', role: 'flagred', my: fy + 14, color: '#ef4444', label: 'Red flag lights'}, {title: 'YELLOW FLAG', role: 'flagyellow', my: fy + 98, color: '#f5c542', label: 'Yellow flag lights'}];
+   if (alt.mosfet) {
+    const m = mosfet(850, fy + 34, parts.startLight ? 3 : 0, ['flagred', 'flagyellow', null, null]);
+    path([[MX1, m.g], [846, m.g]], C.gnd, 1.8); pinR('GND', m.g);
+    power12([m], fy + 86);
+    rows[0].src = [1024, m.oy[0]]; rows[1].src = [1024, m.oy[1]];
+   } else {
+    const gy = fy + 78;
+    path([[MX1, gy], [836, gy]], C.gnd, 1.8); pinR('GND', gy);
+    path([[836, rows[0].my + 44], [836, rows[1].my + 44]], C.gnd, 1.8); dot(836, gy, C.gnd);
+    rows.forEach(r => {
+     const my = r.my;
+     box(850, my, 150, 66, '', '', r.color);
+     text(925, my + 32, r.title, {size: 14, color: C.text, anchor: 'middle', weight: 700, font: FONT, italic: true});
+     text(925, my + 45, 'D4184 module', {size: 8.5, color: C.muted, anchor: 'middle'});
+     term(850, my + 14, 'TRIG'); term(850, my + 44, 'GND');
+     term(1000, my + 12, 'VIN+', 'right'); term(1000, my + 32, 'VIN−', 'right'); term(1000, my + 52, 'OUT−', 'right');
+     path([[MX1, my + 14], [846, my + 14]], C.sig, 1.8); pinR(pinOf[r.role], my + 14);
+     path([[836, my + 44], [846, my + 44]], C.gnd, 1.8); dot(836, my + 44, C.gnd);
+     path([[1004, my + 12], [V12, my + 12]], C.v12, 2); dot(V12, my + 12, C.v12);
+     path([[1004, my + 32], [N12, my + 32]], C.gnd, 2); dot(N12, my + 32, C.gnd); n12Low = Math.max(n12Low, my + 32);
+     r.src = [1004, my + 52];
+    });
+   }
+   // the flag cables: +12 V and that colour's −; every lamp taps them
+   rows.forEach(r => {
+    const my = r.my, lx0 = alt.mosfet ? 1060 : 1040, cy = my + 26, plus = my + 54, minus = my + 62;
+    caps(lx0, my + 2, r.label + ' · up to 20', r.color === '#ef4444' ? C.redText : C.yelText, 8);
+    path([[lx0, plus], [V12, plus]], C.v12, 2); dot(V12, plus, C.v12); v12Low = Math.max(v12Low, plus);
+    path([r.src, [1034, r.src[1]], [1034, minus], [1250, minus]], C.lamp, 2);
+    [1080, 1125, 1170, 1215].forEach(x => {
+     lamp(x, cy, r.color);
      path([[x - 4, cy + 7], [x - 4, plus]], C.v12, 1.4); dot(x - 4, plus, C.v12);
      path([[x + 4, cy + 7], [x + 4, minus]], C.lamp, 1.4); dot(x + 4, minus, C.lamp);
     });
    });
-   path([[V12, MTOP + 92], [V12, mods[1][2] + 54]], C.v12, 2.4);
-   path([[N12, MTOP + 108], [N12, mods[1][2] + 32]], C.gnd, 2);
-   v12Bottom = Math.max(v12Bottom, mods[1][2] + 32);
    ry = fy + 182;
-  } else if (parts.startLight) {
-   path([[V12, MTOP + 92], [V12, ry - 186 + 12]], C.v12, 2.4);
-   path([[N12, MTOP + 108], [N12, v12Bottom]], C.gnd, 2);
+  }
+  if (P.lights) {
+   path([[V12, MTOP + 92], [V12, v12Low]], C.v12, 2.4);
+   path([[N12, MTOP + 108], [N12, n12Low]], C.gnd, 2);
   }
   const rightBottom = Math.max(ry, MTOP + 150);
 
@@ -480,7 +541,8 @@
  const $ = s => document.querySelector(s);
  const app = $('#mega-wiring');
  if (!app) return;
- const state = {lanes: 2, parts: {sectors: false, laneCalls: true, central: true, yellow: true, startLight: false, flags: false}};
+ const ALT_KEYS = ['mosfet', 'dial', 'slot'];
+ const state = {lanes: 2, parts: {sectors: false, laneCalls: true, central: true, yellow: true, startLight: false, flags: false}, alt: {mosfet: false, dial: false, slot: false}};
  // the choice lives in the address, so a link opens the same diagram: #lanes=4&parts=central,yellow
  function readHash() {
   const q = new URLSearchParams(location.hash.slice(1));
@@ -490,14 +552,18 @@
    const on = new Set(q.get('parts').split(',').filter(Boolean));
    PART_KEYS.forEach(k => { state.parts[k] = on.has(k); });
   }
+  const alt = new Set((q.get('alt') || '').split(',').filter(Boolean));
+  ALT_KEYS.forEach(k => { state.alt[k] = alt.has(k); });
  }
  function writeHash() {
   const on = PART_KEYS.filter(k => state.parts[k]).join(',');
-  history.replaceState(null, '', `#lanes=${state.lanes}&parts=${on}`);
+  const alt = ALT_KEYS.filter(k => state.alt[k]).join(',');
+  history.replaceState(null, '', `#lanes=${state.lanes}&parts=${on}${alt ? '&alt=' + alt : ''}`);
  }
  const fmtPins = lay => Object.keys(lay).length;
  const theme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
- const drawDiagram = () => { $('#mw-diagram').innerHTML = draw(state.lanes, state.parts, theme()).svg; };
+ const altOn = () => ({mosfet: state.alt.mosfet && !!(state.parts.startLight || state.parts.flags), dial: state.alt.dial && !!state.parts.yellow, slot: state.alt.slot});
+ const drawDiagram = () => { $('#mw-diagram').innerHTML = draw(state.lanes, state.parts, theme(), altOn()).svg; };
  function render() {
   const {lanes, parts} = state;
   if (lanes > 8) parts.sectors = false;
@@ -510,6 +576,11 @@
    }
   });
   $('#mw-sector-note').hidden = lanes <= 8;
+  app.querySelectorAll('[data-alt]').forEach(i => {
+   const k = i.dataset.alt, off = (k === 'mosfet' && !(parts.startLight || parts.flags)) || (k === 'dial' && !parts.yellow);
+   i.checked = !!state.alt[k]; i.disabled = off;
+   i.closest('label').classList.toggle('is-disabled', off);
+  });
   const lay = layout(lanes, parts), P = plan(lanes, parts), step = guideStep(lanes, parts);
   $('#mw-name').textContent = layoutName(lanes, parts);
   $('#mw-step').textContent = step ? `This is step ${step} in the Slotcar Timing Setup Guide.` : 'Not drawn in the Slotcar Timing Setup Guide: its pins follow the guide’s rules.';
@@ -523,7 +594,7 @@
   else power.innerHTML = `<strong>USB is enough.</strong> About ${P.usb} mA from the PC’s USB port, well inside its 500 mA.`;
   drawDiagram();
   $('#mw-pins').innerHTML = Object.entries(lay).sort(([a], [b]) => sortPin(a) - sortPin(b)).map(([pin, p]) => `<tr><th scope="row" class="mono">${pin}</th><td>${esc(roleLabel(p))}</td></tr>`).join('');
-  $('#mw-parts').innerHTML = shoppingList(lanes, parts).map(r => `<tr><td class="mono">${esc(r.qty)}</td><td><strong>${esc(r.what)}</strong>${r.note ? `<small>${esc(r.note)}</small>` : ''}</td></tr>`).join('');
+  $('#mw-parts').innerHTML = shoppingList(lanes, parts, altOn()).map(r => `<tr><td class="mono">${esc(r.qty)}</td><td><strong>${esc(r.what)}</strong>${r.note ? `<small>${esc(r.note)}</small>` : ''}</td></tr>`).join('');
   $('#mw-app-name').textContent = layoutName(lanes, parts);
   writeHash();
  }
@@ -535,6 +606,8 @@
  app.addEventListener('change', e => {
   const i = e.target.closest('[data-part]');
   if (i) { state.parts[i.dataset.part] = i.checked; render(); }
+  const a = e.target.closest('[data-alt]');
+  if (a) { state.alt[a.dataset.alt] = a.checked; render(); }
  });
  const zoom = $('#mw-zoom');
  zoom.addEventListener('click', () => {
@@ -544,7 +617,7 @@
   $('#mw-frame').classList.toggle('is-zoomed', on);
  });
  $('#mw-download').addEventListener('click', () => {
-  const blob = new Blob([draw(state.lanes, state.parts, theme()).svg], {type: 'image/svg+xml'});
+  const blob = new Blob([draw(state.lanes, state.parts, theme(), altOn()).svg], {type: 'image/svg+xml'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `SlotForge Mega wiring - ${layoutName(state.lanes, state.parts)}.svg`;
@@ -552,7 +625,7 @@
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
  });
  $('#mw-open').addEventListener('click', () => {
-  const blob = new Blob([draw(state.lanes, state.parts, theme()).svg], {type: 'image/svg+xml'});
+  const blob = new Blob([draw(state.lanes, state.parts, theme(), altOn()).svg], {type: 'image/svg+xml'});
   window.open(URL.createObjectURL(blob), '_blank', 'noopener');
  });
  window.addEventListener('hashchange', () => { readHash(); render(); });
