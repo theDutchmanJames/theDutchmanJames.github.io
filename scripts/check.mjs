@@ -40,7 +40,7 @@ assert.match(await fs.readFile(path.join(dist,'circuit/online/app/local-workspac
  const W=await load(path.join(dist,'assets/mega-wiring.js'),'MegaWiring');
  const timing=path.resolve(root,'../Timing/app/renderer/megalink.js'),T=await fs.access(timing).then(()=>load(timing,'SlotMega'),()=>null);
  for(let l=1;l<=16;l++)for(let m=0;m<64;m++){const p={};W.PART_KEYS.forEach((k,i)=>{p[k]=!!(m>>i&1);});
-  assert.match(W.draw(l,p).svg,/^<svg /,`wiring ${l} ${m}`);checks++;
+  assert.match(W.draw(l,p).svg,/^<svg /,`wiring ${l} ${m}`);assert.match(W.draw(l,p,'light').svg,/^<svg /);checks++;
   if(T)assert.equal(JSON.stringify(W.layout(l,p)),JSON.stringify(T.layout(l,p)),`Mega pins differ from Timing: ${l} lanes, ${JSON.stringify(p)}`);}
  if(!T)console.log('(SlotForge Timing not found next to the website: Mega pins not compared with the app.)');}
 console.log(`Passed: ${pages.length} website pages, ${checks} local references, ${Object.keys(data.apps).length} feature sets and verified release URLs, gallery assets, Circuit entry assets and browser-mode adapter.`);

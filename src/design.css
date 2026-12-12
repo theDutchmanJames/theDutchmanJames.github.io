@@ -600,7 +600,7 @@ dialog::backdrop{background:rgb(15 18 22 / .8);backdrop-filter:blur(4px)}
 .mw-hint{font-size:.8125rem;color:var(--ink-3)}
 .mw-fixed{display:flex;align-items:center;gap:8px;font-size:.875rem;color:var(--ink-2)}
 .mw-fixed svg{color:var(--accent-text)}
-.mw-opt{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:var(--r-md);border:1px solid var(--line);cursor:pointer;transition:border-color .15s,background-color .15s}
+.mw-opt{position:relative;display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:var(--r-md);border:1px solid var(--line);cursor:pointer;transition:border-color .15s,background-color .15s}
 .mw-opt:hover{border-color:var(--line-strong)}
 .mw-opt:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .mw-opt input{position:absolute;opacity:0;width:1px;height:1px}
@@ -618,7 +618,7 @@ dialog::backdrop{background:rgb(15 18 22 / .8);backdrop-filter:blur(4px)}
 .mw-power{padding:14px 18px;border-radius:var(--r-lg);border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--surface);color:var(--ink-2);font-size:.9375rem}
 .mw-power strong{color:var(--ink)}
 .mw-toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.mw-frame{border-radius:var(--r-xl);border:1px solid var(--line-strong);background:#171b20;overflow:auto;max-height:min(1400px,85vh)}
+.mw-frame{border-radius:var(--r-xl);border:1px solid var(--line-strong);background:#171b20;overflow-anchor:none;overflow:auto;max-height:min(1400px,85vh)}
 .mw-frame svg{display:block;width:100%;height:auto}
 .mw-frame.is-zoomed svg{width:auto;max-width:none}
 .mw-tables{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;align-items:start}
@@ -632,3 +632,5 @@ dialog::backdrop{background:rgb(15 18 22 / .8);backdrop-filter:blur(4px)}
 .mw-app .steps{margin-top:4px}
 @media (max-width:1100px){.mw-steps{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.mw-steps{grid-template-columns:1fr}.mw-tables{grid-template-columns:1fr}.mw-toolbar{justify-content:stretch}.mw-toolbar .btn{flex:1}.mw-frame{max-height:70vh}}
+
+:root[data-theme=light] .mw-frame{background:#fafaf9}

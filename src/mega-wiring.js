@@ -133,12 +133,15 @@
  }
 
  // ── The diagram ────────────────────────────────────────────────────────────
- const C = {bg: '#171b20', panel: '#1d2228', line: '#2c333d', box: '#20252c', boxLine: '#3a424d', text: '#e8e6e1', muted: '#98a0ab', dim: '#6b7380', red5: '#e5484d', gnd: '#4f8fe0', sig: '#e8e6e1', relay: '#f0b429', track: '#d946c8', ctrl: '#e7b416', neg: '#9aa0a8', v12: '#f59e0b', lamp: '#a78bfa', mega: '#0d6e6c', pin: '#d4a017', term: '#2f7a55', head: '#f06b6f'};
+ const DARK = {bg: '#171b20', panel: '#1d2228', line: '#2c333d', box: '#20252c', boxLine: '#3a424d', text: '#e8e6e1', muted: '#98a0ab', dim: '#6b7380', red5: '#e5484d', gnd: '#4f8fe0', sig: '#e8e6e1', relay: '#f0b429', track: '#d946c8', ctrl: '#e7b416', neg: '#9aa0a8', v12: '#f59e0b', lamp: '#a78bfa', mega: '#0d6e6c', pin: '#d4a017', term: '#2f7a55', head: '#f06b6f', well: '#111418', wellLine: '#2f363f', termText: '#c9ccd1', termLine: '#7fd1a8', emit: '#3a1d22', emitText: '#fca5a5', recv: '#f87171', fuse: '#2a2f37', raceBox: '#21262d', usb: '#cfd3d8', megaLine: '#0a4f4d', megaSub: '#cfeeed', railA: '#c8ccd2', railB: '#8a9099', redText: '#f87171', yelText: '#f5c542'};
+ const LIGHT = {bg: '#fafaf9', panel: '#f5f5f4', line: '#e7e5e4', box: '#ffffff', boxLine: '#d6d3d1', text: '#1c1917', muted: '#57534e', dim: '#78716c', red5: '#dc2626', gnd: '#2563eb', sig: '#44403c', relay: '#d97706', track: '#c026d3', ctrl: '#ca8a04', neg: '#a8a29e', v12: '#ea580c', lamp: '#7c3aed', mega: '#0f766e', pin: '#d4a017', term: '#dcfce7', head: '#c92424', well: '#e7e5e4', wellLine: '#d6d3d1', termText: '#44403c', termLine: '#16a34a', emit: '#fee2e2', emitText: '#b91c1c', recv: '#dc2626', fuse: '#fdf4ff', raceBox: '#fafaf9', usb: '#78716c', megaLine: '#115e59', megaSub: '#ccfbf1', railA: '#78716c', railB: '#a8a29e', redText: '#b91c1c', yelText: '#a16207'};
+ let C = DARK;
  const FONT = "'Barlow Condensed','Arial Narrow',Arial,sans-serif", SANS = "system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif";
  const W = 1300, MX0 = 676, MX1 = 776, MTOP = 70, RED_BUS = 602, BLUE_BUS = 616, FEED_X = 250, NEG_X = 264, RX0 = 800, RX1 = 1284;
  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
- function draw(lanes, parts) {
+ function draw(lanes, parts, theme = 'dark') {
+  C = theme === 'light' ? LIGHT : DARK;
   const P = plan(lanes, parts), lay = layout(lanes, parts), pinOf = {};
   Object.entries(lay).forEach(([pin, p]) => { pinOf[p.role + (p.arg ? ':' + p.arg : '')] = pin; });
   const s = [], top = [], pinsL = [], pinsR = [];
@@ -147,8 +150,8 @@
   const text = (x, y, t, {size = 10, color = C.muted, anchor = 'start', weight = 400, font = SANS, italic = false, spacing = 0} = {}) => s.push(`<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}"${italic ? ' font-style="italic"' : ''}${spacing ? ` letter-spacing="${spacing}"` : ''}>${esc(t)}</text>`);
   const caps = (x, y, t, color = C.head, size = 10) => text(x, y, t.toUpperCase(), {size, color, weight: 700, spacing: 1.6});
   const term = (x, y, label = '', side = 'left') => {
-   s.push(`<rect x="${x - 3.5}" y="${y - 3.5}" width="7" height="7" rx="1.5" fill="${C.term}" stroke="#7fd1a8" stroke-width="1"/>`);
-   if (label) text(side === 'left' ? x + 8 : x - 8, y + 3.4, label, {size: 9, color: '#c9ccd1', anchor: side === 'left' ? 'start' : 'end'});
+   s.push(`<rect x="${x - 3.5}" y="${y - 3.5}" width="7" height="7" rx="1.5" fill="${C.term}" stroke="${C.termLine}" stroke-width="1"/>`);
+   if (label) text(side === 'left' ? x + 8 : x - 8, y + 3.4, label, {size: 9, color: C.termText, anchor: side === 'left' ? 'start' : 'end'});
   };
   const box = (x, y, w, h, title, sub = '', stroke = C.boxLine, tx = x + w / 2) => {
    s.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${C.box}" stroke="${stroke}" stroke-width="1.3"/>`);
@@ -157,7 +160,7 @@
   };
   const pinL = (pin, y) => pinsL.push({pin, y});
   const pinR = (pin, y) => pinsR.push({pin, y});
-  const lamp = (x, y, color) => s.push(`<circle cx="${x}" cy="${y}" r="8" fill="#111418"/><circle cx="${x}" cy="${y}" r="5.6" fill="${color}"/><circle cx="${x - 1.8}" cy="${y - 1.8}" r="1.6" fill="#fff" opacity=".45"/>`);
+  const lamp = (x, y, color) => s.push(`<circle cx="${x}" cy="${y}" r="8" fill="${C.well}"/><circle cx="${x}" cy="${y}" r="5.6" fill="${color}"/><circle cx="${x - 1.8}" cy="${y - 1.8}" r="1.6" fill="#fff" opacity=".45"/>`);
 
   // ── Track side, one block per group of up to eight lanes ──
   let y0 = 80, hardCutA = null, adapterFeed = null, d24 = null, d25 = null;
@@ -171,7 +174,7 @@
    caps(40, base + 34, 'Power', C.head, 9);
    box(40, base + 44, 180, 56, `LAB SUPPLY${gs}`, '0–30 V · 10 A, limit set');
    term(220, base + 58, '+', 'right'); term(220, base + 88, '−', 'right');
-   s.push(`<rect x="270" y="${base + 51}" width="40" height="14" rx="3" fill="#2a2f37" stroke="${C.track}" stroke-width="1.2"/>`);
+   s.push(`<rect x="270" y="${base + 51}" width="40" height="14" rx="3" fill="${C.fuse}" stroke="${C.track}" stroke-width="1.2"/>`);
    text(290, base + 61, 'FUSE', {size: 8, color: C.text, anchor: 'middle', weight: 700});
    path([[224, base + 58], [270, base + 58]], C.track, 5);
    let feedTop;
@@ -251,8 +254,8 @@
     path([[194, rt + 38], [NEG_X, rt + 38]], C.neg, 3.5); dot(NEG_X, rt + 38, C.neg); lastBrake = rt + 38;
     path([[300, rt + 30], [290, rt + 30], [290, rt + 38]], C.neg, 3); dot(290, rt + 38, C.neg);
     // the lane: rail A (from the controller) and rail B (to the lab supply's −)
-    s.push(`<rect x="296" y="${rt + 12}" width="270" height="26" rx="4" fill="#111418" stroke="#2f363f"/>`);
-    path([[300, rt + 19], [562, rt + 19]], '#c8ccd2', 2.4); path([[300, rt + 30], [562, rt + 30]], '#8a9099', 2.4);
+    s.push(`<rect x="296" y="${rt + 12}" width="270" height="26" rx="4" fill="${C.well}" stroke="${C.wellLine}"/>`);
+    path([[300, rt + 19], [562, rt + 19]], C.railA, 2.4); path([[300, rt + 30], [562, rt + 30]], C.railB, 2.4);
     text(304, rt + 9, `L${n}`, {size: 10, color: C.text, weight: 700, font: FONT, italic: true});
     // sensors: emitter above (5 V), receiver in the track (GND, signal to the Mega)
     const xs = sig.map(([, x]) => x);
@@ -260,15 +263,15 @@
     path([[Math.min(...xs), rt + 44], [BLUE_BUS, rt + 44]], C.gnd, 1.8); dot(BLUE_BUS, rt + 44, C.gnd); lastBlue = rt + 44;
     sig.forEach(([role, x], k) => {
      const sy = rt + 54 + k * 14;
-     s.push(`<rect x="${x - 9}" y="${rt - 2}" width="18" height="11" rx="2" fill="#3a1d22" stroke="${C.red5}" stroke-width="1"/>`);
-     text(x, rt + 6, 'E', {size: 7.5, color: '#fca5a5', anchor: 'middle', weight: 700});
-     path([[x, rt + 9], [x, rt + 21]], '#f87171', 1, '1.5 2');
-     s.push(`<circle cx="${x}" cy="${rt + 25}" r="4.3" fill="#111418" stroke="#f87171" stroke-width="1.4"/><circle cx="${x}" cy="${rt + 25}" r="1.4" fill="#f87171"/>`);
+     s.push(`<rect x="${x - 9}" y="${rt - 2}" width="18" height="11" rx="2" fill="${C.emit}" stroke="${C.red5}" stroke-width="1"/>`);
+     text(x, rt + 6, 'E', {size: 7.5, color: C.emitText, anchor: 'middle', weight: 700});
+     path([[x, rt + 9], [x, rt + 21]], C.recv, 1, '1.5 2');
+     s.push(`<circle cx="${x}" cy="${rt + 25}" r="4.3" fill="${C.well}" stroke="${C.recv}" stroke-width="1.4"/><circle cx="${x}" cy="${rt + 25}" r="1.4" fill="${C.recv}"/>`);
      path([[x - 3, rt + 29], [x - 3, rt + 44]], C.gnd, 1.4);
      path([[x + 3, rt + 29], [x + 3, sy], [MX0, sy]], C.sig, 1.6);
      pinL(pinOf[role + ':' + n], sy);
-     if (role !== 'finish') text(x, rt - 6, role === 'sector1' ? 'end sector 1' : 'end sector 2', {size: 7.5, color: '#fca5a5', anchor: 'middle', weight: 700});
-     else if (sig.length > 1) text(x, rt - 6, 'start/finish', {size: 7.5, color: '#fca5a5', anchor: 'middle', weight: 700});
+     if (role !== 'finish') text(x, rt - 6, role === 'sector1' ? 'end sector 1' : 'end sector 2', {size: 7.5, color: C.emitText, anchor: 'middle', weight: 700});
+     else if (sig.length > 1) text(x, rt - 6, 'start/finish', {size: 7.5, color: C.emitText, anchor: 'middle', weight: 700});
     });
     let rowH = 52 + sig.length * 14;
     if (parts.laneCalls) {
@@ -309,7 +312,7 @@
   box(1110, MTOP + 8, 160, 52, 'PC', 'SlotForge Timing');
   path([[1190, MTOP + 8], [1190, 40], [MX0 + 50, 40], [MX0 + 50, MTOP - 4]], C.sig, 2);
   text(1196, 50, 'USB', {size: 8.5, color: C.text, weight: 700});
-  s.push(`<rect x="${MX0 + 38}" y="${MTOP - 8}" width="24" height="12" rx="2" fill="#cfd3d8"/>`);
+  s.push(`<rect x="${MX0 + 38}" y="${MTOP - 8}" width="24" height="12" rx="2" fill="${C.usb}"/>`);
   let gndRace = null;
   if (parts.central || parts.yellow) {
    caps(RX0 + 26, ry + 14, 'Race control · at the race director', C.head, 9);
@@ -350,7 +353,7 @@
    blues.forEach(b => dot(834, b, C.gnd));
    if (P.groups === 2 && parts.central) { text(990, by + 4, 'NC 2 (group 2): in from 5 V adapter 2,', {size: 8.5, color: C.red5, anchor: 'middle'}); text(990, by + 16, 'out to Relay A2’s VCC', {size: 8.5, color: C.red5, anchor: 'middle'}); by += 26; }
    if (parts.laneCalls) text(990, by + 16, 'LANE CALLS: AT EACH DRIVER STATION (LEFT)', {size: 8, color: C.muted, anchor: 'middle', spacing: 1});
-   top.push(`<rect x="${RX0 + 14}" y="${ry}" width="${1096 - RX0 - 14}" height="${by + 26 - ry}" rx="10" fill="#21262d" stroke="${C.line}"/>`);
+   top.push(`<rect x="${RX0 + 14}" y="${ry}" width="${1096 - RX0 - 14}" height="${by + 26 - ry}" rx="10" fill="${C.raceBox}" stroke="${C.line}"/>`);
    ry = by + 40;
   } else ry = MTOP + 80;
   // 12 V adapter for the lights
@@ -372,8 +375,8 @@
    box(bx, by, 170, 152, '', '');
    text(bx + 85, by + 26, 'DRIVER BOARD', {size: 16, color: C.text, anchor: 'middle', weight: 700, font: FONT, italic: true});
    text(bx + 85, by + 39, 'ULN2803A · 8 ch', {size: 9, color: C.muted, anchor: 'middle'});
-   term(870, by, ''); text(870, by + 14, 'GND', {size: 8.5, color: '#c9ccd1', anchor: 'middle'});
-   term(1000, by, ''); text(1000, by + 14, 'COM', {size: 8.5, color: '#c9ccd1', anchor: 'middle'});
+   term(870, by, ''); text(870, by + 14, 'GND', {size: 8.5, color: C.termText, anchor: 'middle'});
+   term(1000, by, ''); text(1000, by + 14, 'COM', {size: 8.5, color: C.termText, anchor: 'middle'});
    path([[870, dy + 12], [870, by - 4]], C.gnd, 2); dot(870, dy + 12, C.gnd);
    const ins = ['greens', 'yellows', 'red:1', 'red:2', 'red:3', 'red:4', 'red:5'];
    ins.forEach((r, i) => {
@@ -383,7 +386,7 @@
    });
    // the bridge: row 1 yellow, green, yellow, green, yellow; row 2 five reds
    const lx = 1060, lw = 214, lyTop = dy + 30;
-   s.push(`<rect x="${lx}" y="${lyTop}" width="${lw}" height="78" rx="8" fill="#111418" stroke="${C.boxLine}"/>`);
+   s.push(`<rect x="${lx}" y="${lyTop}" width="${lw}" height="78" rx="8" fill="${C.well}" stroke="${C.boxLine}"/>`);
    const cols = [0, 1, 2, 3, 4].map(i => lx + 26 + i * 41), r1 = lyTop + 26, r2 = lyTop + 54;
    path([[V12, dy + 4], [V12, lyTop + 10]], C.v12, 2.4);
    path([[cols[0] - 12, lyTop + 10], [V12, lyTop + 10]], C.v12, 2);
@@ -423,7 +426,7 @@
     path([[1004, my + 32], [N12, my + 32]], C.gnd, 2); dot(N12, my + 32, C.gnd);
     // the flag cable: +12 V and this colour's −, every lamp taps it
     const cy = my + 26, plus = my + 54, minus = my + 62;
-    caps(1040, my + 2, label + ' · up to 20', color === '#ef4444' ? '#f87171' : '#f5c542', 8);
+    caps(1040, my + 2, label + ' · up to 20', color === '#ef4444' ? C.redText : C.yelText, 8);
     path([[V12, my + 12], [V12, plus]], C.v12, 2);
     path([[1040, plus], [V12, plus]], C.v12, 2); dot(V12, plus, C.v12);
     path([[1004, my + 52], [1020, my + 52], [1020, minus], [1250, minus]], C.lamp, 2);
@@ -448,10 +451,10 @@
   top.push(`<rect x="${RX0 - 10}" y="62" width="${RX1 - RX0 + 10}" height="${bottom - 62}" rx="12" fill="${C.panel}" stroke="${C.line}"/>`);
   top.push(`<text x="${RX0 + 10}" y="${62 + 22}" font-family="${SANS}" font-size="10" fill="${C.head}" font-weight="700" letter-spacing="1.6">RACE CONTROL &amp; EXTRAS</text>`);
   const megaH = bottom - MTOP - 6;
-  s.push(`<rect x="${MX0}" y="${MTOP}" width="${MX1 - MX0}" height="${megaH}" rx="6" fill="${C.mega}" stroke="#0a4f4d" stroke-width="2"/>`);
+  s.push(`<rect x="${MX0}" y="${MTOP}" width="${MX1 - MX0}" height="${megaH}" rx="6" fill="${C.mega}" stroke="${C.megaLine}" stroke-width="2"/>`);
   [[MX0 + 8, MTOP + 8], [MX1 - 8, MTOP + 8], [MX0 + 8, MTOP + megaH - 8], [MX1 - 8, MTOP + megaH - 8]].forEach(([x, y]) => s.push(`<circle cx="${x}" cy="${y}" r="3" fill="none" stroke="#d4a017"/>`));
   const mc = (MX0 + MX1) / 2;
-  s.push(`<text x="${mc}" y="${MTOP + 20}" font-family="${SANS}" font-size="8.5" fill="#cfeeed" text-anchor="middle" letter-spacing="3">ARDUINO</text>`);
+  s.push(`<text x="${mc}" y="${MTOP + 20}" font-family="${SANS}" font-size="8.5" fill="${C.megaSub}" text-anchor="middle" letter-spacing="3">ARDUINO</text>`);
   s.push(`<text x="${mc}" y="${MTOP + 42}" font-family="${FONT}" font-size="21" font-weight="700" font-style="italic" fill="#fff" text-anchor="middle">MEGA 2560</text>`);
   pinsL.forEach(({pin, y}) => { s.push(`<rect x="${MX0 - 4}" y="${y - 4}" width="8" height="8" rx="1" fill="${C.pin}"/>`); text(MX0 + 8, y + 4, pin, {size: 11, color: '#fff', weight: 700}); });
   pinsR.forEach(({pin, y}) => { s.push(`<rect x="${MX1 - 4}" y="${y - 4}" width="8" height="8" rx="1" fill="${C.pin}"/>`); text(MX1 - 8, y + 4, pin, {size: 11, color: '#fff', weight: 700, anchor: 'end'}); });
@@ -493,6 +496,8 @@
   history.replaceState(null, '', `#lanes=${state.lanes}&parts=${on}`);
  }
  const fmtPins = lay => Object.keys(lay).length;
+ const theme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+ const drawDiagram = () => { $('#mw-diagram').innerHTML = draw(state.lanes, state.parts, theme()).svg; };
  function render() {
   const {lanes, parts} = state;
   if (lanes > 8) parts.sectors = false;
@@ -505,7 +510,7 @@
    }
   });
   $('#mw-sector-note').hidden = lanes <= 8;
-  const lay = layout(lanes, parts), P = plan(lanes, parts), step = guideStep(lanes, parts), d = draw(lanes, parts);
+  const lay = layout(lanes, parts), P = plan(lanes, parts), step = guideStep(lanes, parts);
   $('#mw-name').textContent = layoutName(lanes, parts);
   $('#mw-step').textContent = step ? `This is step ${step} in the Slotcar Timing Setup Guide.` : 'Not drawn in the Slotcar Timing Setup Guide: its pins follow the guide’s rules.';
   const facts = [`${fmtPins(lay)} Mega pins + USB`, `${P.pairs} IR ${P.pairs === 1 ? 'pair' : 'pairs'}`];
@@ -516,7 +521,7 @@
   else if (P.adapters === 1) power.innerHTML = `<strong>Add a 5 V adapter.</strong> The sensors${P.relays ? ' and relay coils' : ''} need about ${P.usb - 80} mA: more than the Mega’s USB port can give. The adapter powers them; the Mega stays on USB for data.`;
   else if (P.usb > 400) power.innerHTML = `<strong>USB, but close.</strong> About ${P.usb} mA from the PC’s USB port, near its 500 mA. Measure it with a USB power meter; if the Mega resets, add a 5 V adapter.`;
   else power.innerHTML = `<strong>USB is enough.</strong> About ${P.usb} mA from the PC’s USB port, well inside its 500 mA.`;
-  $('#mw-diagram').innerHTML = d.svg;
+  drawDiagram();
   $('#mw-pins').innerHTML = Object.entries(lay).sort(([a], [b]) => sortPin(a) - sortPin(b)).map(([pin, p]) => `<tr><th scope="row" class="mono">${pin}</th><td>${esc(roleLabel(p))}</td></tr>`).join('');
   $('#mw-parts').innerHTML = shoppingList(lanes, parts).map(r => `<tr><td class="mono">${esc(r.qty)}</td><td><strong>${esc(r.what)}</strong>${r.note ? `<small>${esc(r.note)}</small>` : ''}</td></tr>`).join('');
   $('#mw-app-name').textContent = layoutName(lanes, parts);
@@ -539,7 +544,7 @@
   $('#mw-frame').classList.toggle('is-zoomed', on);
  });
  $('#mw-download').addEventListener('click', () => {
-  const blob = new Blob([draw(state.lanes, state.parts).svg], {type: 'image/svg+xml'});
+  const blob = new Blob([draw(state.lanes, state.parts, theme()).svg], {type: 'image/svg+xml'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `SlotForge Mega wiring - ${layoutName(state.lanes, state.parts)}.svg`;
@@ -547,10 +552,12 @@
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
  });
  $('#mw-open').addEventListener('click', () => {
-  const blob = new Blob([draw(state.lanes, state.parts).svg], {type: 'image/svg+xml'});
+  const blob = new Blob([draw(state.lanes, state.parts, theme()).svg], {type: 'image/svg+xml'});
   window.open(URL.createObjectURL(blob), '_blank', 'noopener');
  });
  window.addEventListener('hashchange', () => { readHash(); render(); });
+ // the diagram follows the site's light and dark theme
+ new MutationObserver(drawDiagram).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
  readHash();
  render();
 })(typeof window !== 'undefined' ? window : globalThis);
