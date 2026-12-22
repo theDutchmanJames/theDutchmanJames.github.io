@@ -1,0 +1,4 @@
+# SlotForge has moved
+
+SlotForge now lives at https://slotforge.github.io/
+The current index is https://slotforge.github.io/llms.txt
